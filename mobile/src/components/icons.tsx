@@ -1,12 +1,16 @@
+import { Platform } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { colors } from '@/lib/theme';
+
+// Decorative on native; react-native-web would print `accessible="false"` onto the DOM, so skip it there.
+const noA11y = Platform.OS === 'web' ? {} : { accessible: false };
 
 type IconProps = { size?: number; color?: string };
 
 // Simple stroke icons used on the home screen. Decorative: label the control, not the icon.
 function Icon({ size = 20, color = colors.ink, children }: IconProps & { children: React.ReactNode }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" accessible={false}>
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" {...noA11y}>
       {children}
     </Svg>
   );
