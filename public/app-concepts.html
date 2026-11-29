@@ -239,11 +239,18 @@ done(s){const r=R.find(x=>x.id===s.rid);return `<div class="done"><div class="h2
 function anSize(name,max,w){const L=Math.max(4,...String(name).split(/\s+/).map(x=>x.length));return Math.min(max,Math.round(w/(L*0.5)))}
 const BD={
 home(){const sorted=[...R].sort((a,b)=>canOrder(b)-canOrder(a)||((b.menu||[]).length>0)-((a.menu||[]).length>0));
+  const feat=sorted.find(canOrder);const fsig=feat?signature(feat):[];const fst=feat?statusOf(feat):null;
   return `<div class="row"><div class="wm">punchbook<i>.</i></div><button class="back" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f6f1e7" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></div>
-  <div class="rule"><span>NEGOMBO</span><span>${R.length} PLACES · PICKUP</span></div>
-  ${sorted.map(r=>{const[st,t]=statusOf(r);const sig=signature(r);const dim=!(r.menu||[]).length;
-    return `<button class="ent ${dim?'dim':''}" onclick="go({v:'rest',id:'${r.id}'})"><div class="nm"><span style="font-size:${anSize(r.name,58,300)}px">${esc(r.name)}</span><em class="${st}">${t.toUpperCase()}</em></div>
-    ${sig.length?`<div class="kf">Known for <b>${sig.slice(0,3).map(i=>esc(i.name)).join(' · ')}</b></div>`:`<div class="kf">${esc(r.cuisine)}</div>`}</button>`}).join('')}`},
+  <div class="rule"><span>NEGOMBO</span><span>PICKUP · NO QUEUE</span></div>
+  <div style="position:relative;margin-top:10px">
+  ${fsig[0]?`<img src="${esc(fsig[0].image)}" alt="" style="position:absolute;right:40px;top:-4px;width:84px;height:84px;border-radius:42px;object-fit:cover;border:3px solid #1f6b45;transform:rotate(8deg);pointer-events:none">`:''}
+  ${sorted.map((r,n)=>{const live=canOrder(r);const soon=!(r.menu||[]).length||r.comingSoon;const col=n===0?'#ffd27a':soon?'rgba(246,241,231,.45)':'#f6f1e7';
+    return `<button onclick="go({v:'rest',id:'${r.id}'})" style="display:flex;width:100%;align-items:baseline;justify-content:space-between;gap:10px;text-align:left;font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:${anSize(r.name,60,330)}px;line-height:1.02;color:${col}"><span>${esc(r.name)}</span><span style="font-family:Inter,sans-serif;font-size:11px;font-weight:800;letter-spacing:.08em;white-space:nowrap;color:${col}">${live?'→':'SOON'}</span></button>`}).join('')}
+  </div>
+  ${feat?`<button onclick="go({v:'rest',id:'${feat.id}'})" style="display:flex;width:100%;align-items:center;gap:12px;margin-top:26px;padding:8px 16px 8px 8px;background:#f6f1e7;color:#171713;border-radius:18px;text-align:left">
+    <img src="${esc(feat.cover)}" alt="" style="width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none">
+    <div style="flex:1;min-width:0"><div style="font-weight:800;font-size:15px">${esc(feat.name)} <span style="font-size:12px;font-weight:700;color:${fst[0]==='open'?'#1f6b45':'#b42318'}">· ${fst[1]}</span></div><div style="font-size:12.5px;color:#6b6458;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Known for ${fsig.slice(0,3).map(i=>esc(i.name)).join(', ')}</div></div>
+    <span style="font-weight:800;font-size:20px">→</span></button>`:''}`},
 rest(s){const r=R.find(x=>x.id===s.id);const[st,t]=statusOf(r);const sig=signature(r).slice(0,6);const m=r.menu||[];const sigIds=new Set(sig.map(i=>i.id));
   const cats={};m.filter(i=>!sigIds.has(i.id)).forEach(i=>(cats[i.category]=cats[i.category]||[]).push(i));
   return `<div class="rhero"><img src="${esc(r.cover)}" alt=""><button class="back" aria-label="Back" onclick="back()">‹</button><h1 style="font-size:${anSize(r.name,84,340)}px">${esc(r.name)}</h1></div>
