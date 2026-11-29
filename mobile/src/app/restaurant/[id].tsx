@@ -123,25 +123,26 @@ export default function RestaurantScreen() {
     </View>
   );
 
-  // ----- Home of the menu: header, craving, popular, tiles
+  // ----- Home of the menu: photo banner with a big name, chips, search
   const homeHeader = (
-    <View style={{ paddingTop: insets.top + 12 }}>
-      <View style={styles.top}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={goBack} style={styles.back}>
-          <Text style={styles.backText}>‹</Text>
+    <View>
+      <View style={{ height: 250 + insets.top }}>
+        <Image source={{ uri: imageUrl(restaurant.cover) }} style={StyleSheet.absoluteFill} contentFit="cover" />
+        <LinearGradient colors={['rgba(0,0,0,0.35)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0.25)', 'rgba(0,0,0,0.8)']} locations={[0, 0.35, 0.6, 1]} style={StyleSheet.absoluteFill} />
+        <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={goBack} style={[styles.back, styles.backDark, { position: 'absolute', left: 16, top: insets.top + 10 }]}>
+          <Text style={[styles.backText, { color: '#fff' }]}>‹</Text>
         </Pressable>
-        <Image source={{ uri: imageUrl(restaurant.cover) }} style={styles.logo} contentFit="cover" />
-        <View style={{ flex: 1 }}>
-          <View style={styles.nameRow}>
-            <Text style={styles.name} numberOfLines={1}>{restaurant.name}</Text>
-            {closedPill}
-          </View>
-          <Text style={styles.meta}>Menu prices · Ready in {restaurant.prepMinutes} min</Text>
+        <View style={styles.heroText}>
+          {closedPill}
+          <Text style={styles.heroName} numberOfLines={2}>{restaurant.name}</Text>
+          <Text style={styles.heroMeta} numberOfLines={1}>{restaurant.cuisine} · {restaurant.area.split(' · ')[0]}</Text>
         </View>
       </View>
-      <Text style={styles.craving}>
-        What are you <Text style={styles.serif}>craving?</Text>
-      </Text>
+      <View style={styles.infoChips}>
+        <Text style={[styles.infoChip, styles.infoChipGreen]}>Menu prices</Text>
+        <Text style={styles.infoChip}>⏱ {restaurant.prepMinutes} min</Text>
+        <Text style={styles.infoChip}>Pickup</Text>
+      </View>
       {search}
     </View>
   );
@@ -298,6 +299,12 @@ const styles = StyleSheet.create({
   back: { width: 42, height: 42, borderRadius: 21, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line, alignItems: 'center', justifyContent: 'center' },
   backDark: { backgroundColor: 'rgba(0,0,0,0.4)', borderWidth: 0 },
   backText: { fontSize: 28, fontWeight: '600', color: colors.ink, marginTop: -3 },
+  heroText: { position: 'absolute', left: 18, right: 18, bottom: 16, alignItems: 'flex-start', gap: 6 },
+  heroName: { fontSize: 40, lineHeight: 42, fontWeight: '800', letterSpacing: -1.8, color: '#fff' },
+  heroMeta: { fontSize: 13, color: 'rgba(255,255,255,0.9)' },
+  infoChips: { flexDirection: 'row', gap: 8, paddingHorizontal: 18, marginTop: 14 },
+  infoChip: { fontSize: 12, fontWeight: '700', color: colors.ink, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 11, paddingVertical: 6, borderRadius: 99, overflow: 'hidden' },
+  infoChipGreen: { backgroundColor: colors.green, borderColor: colors.green, color: '#fff' },
   logo: { width: 46, height: 46, borderRadius: 12, backgroundColor: colors.line },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   name: { fontSize: 20, fontWeight: '800', letterSpacing: -0.5, color: colors.ink, flexShrink: 1 },
@@ -307,7 +314,7 @@ const styles = StyleSheet.create({
   closedText: { color: '#fff', fontSize: 11, fontWeight: '800', letterSpacing: 0.3 },
   craving: { fontSize: 34, lineHeight: 38, fontWeight: '800', letterSpacing: -1.6, color: colors.ink, marginTop: 22, paddingHorizontal: 18 },
   serif: { fontFamily: serif, fontWeight: '400', fontSize: 40, color: colors.green },
-  search: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line, borderRadius: 14, paddingHorizontal: 14, minHeight: 48, marginTop: 14, marginHorizontal: 18 },
+  search: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line, borderRadius: 14, paddingHorizontal: 14, minHeight: 48, marginTop: 12, marginHorizontal: 18 },
   searchInput: { flex: 1, fontSize: 15, color: colors.ink, paddingVertical: 12 },
   secRow: { paddingHorizontal: 18, marginTop: 24, marginBottom: 10 },
   sec: { fontSize: 19, fontWeight: '800', letterSpacing: -0.4, color: colors.ink },

@@ -23,15 +23,21 @@ const covers: Record<string, number> = {
 };
 
 // Quick filters with a photo each, shown when at least one restaurant lists that cuisine.
-const cravings: { name: string; photo: number }[] = [
+type Photo = number | { uri: string };
+const cravings: { name: string; photo: Photo }[] = [
   { name: 'Kottu', photo: require('../../assets/food/kottu.jpg') },
+  { name: 'Rice', photo: { uri: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=300&q=70&auto=format&fit=crop' } },
+  { name: 'Biryani', photo: { uri: 'https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=300&q=70&auto=format&fit=crop' } },
   { name: 'Burgers', photo: require('../../assets/food/burger.jpg') },
-  { name: 'Hoppers', photo: require('../../assets/food/hoppers.jpg') },
-  { name: 'Seafood', photo: require('../../assets/food/rice.jpg') },
-  { name: 'Waffles', photo: require('../../assets/food/sweets.jpg') },
+  { name: 'Noodles', photo: { uri: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=300&q=70&auto=format&fit=crop' } },
+  { name: 'Seafood', photo: { uri: 'https://images.unsplash.com/photo-1758972572427-fc3d4193bbd2?w=300&q=70&auto=format&fit=crop' } },
+  { name: 'Curries', photo: { uri: 'https://images.unsplash.com/photo-1764304733301-3a9f335f0c67?w=300&q=70&auto=format&fit=crop' } },
+  { name: 'Soups', photo: { uri: 'https://images.unsplash.com/photo-1618449840665-9ed506d73a34?w=300&q=70&auto=format&fit=crop' } },
+  { name: 'Desserts', photo: require('../../assets/food/sweets.jpg') },
+  { name: 'Waffles', photo: { uri: 'https://images.unsplash.com/photo-1673551494277-92204546b504?w=300&q=70&auto=format&fit=crop' } },
   { name: 'Coffee', photo: require('../../assets/food/drinks.jpg') },
-  { name: 'Bakery', photo: require('../../assets/food/sweets.jpg') },
 ];
+const serves = (r: Restaurant, c: string) => !!r.tags?.includes(c.toLowerCase()) || r.cuisine.toLowerCase().includes(c.toLowerCase());
 
 const steps: PickupStatus[] = ['new', 'preparing', 'ready', 'collected'];
 
@@ -58,11 +64,11 @@ export default function Home() {
     load();
   }, [load]);
 
-  const chips = useMemo(() => cravings.filter(c => restaurants?.some(r => r.cuisine.includes(c.name))), [restaurants]);
+  const chips = useMemo(() => cravings.filter(c => restaurants?.some(r => serves(r, c.name))), [restaurants]);
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     return (restaurants ?? []).filter(
-      r => (!craving || r.cuisine.includes(craving)) && (!q || `${r.name} ${r.cuisine} ${r.area}`.toLowerCase().includes(q)),
+      r => (!craving || serves(r, craving)) && (!q || `${r.name} ${r.cuisine} ${r.area}`.toLowerCase().includes(q)),
     );
   }, [restaurants, query, craving]);
   const open = shown.filter(r => !r.comingSoon), soon = shown.filter(r => r.comingSoon);
@@ -315,15 +321,15 @@ const styles = StyleSheet.create({
     minHeight: 44,
   },
   ordersText: { fontWeight: '700', fontSize: 14, color: colors.ink },
-  title: { fontSize: 38, lineHeight: 40, fontWeight: '800', letterSpacing: -1.8, color: colors.ink, marginTop: 22 },
-  serif: { fontFamily: serif, fontWeight: '400', fontSize: 44, letterSpacing: -0.5, color: colors.green },
-  crave: { alignItems: 'center', gap: 7, width: 64 },
-  craveRing: { width: 64, height: 64, borderRadius: 32, padding: 2, borderWidth: 2, borderColor: 'transparent' },
+  title: { fontSize: 34, lineHeight: 36, fontWeight: '800', letterSpacing: -1.6, color: colors.ink, marginTop: 16 },
+  serif: { fontFamily: serif, fontWeight: '400', fontSize: 40, letterSpacing: -0.5, color: colors.green },
+  crave: { alignItems: 'center', gap: 6, width: 62 },
+  craveRing: { width: 62, height: 62, borderRadius: 31, padding: 2, borderWidth: 2, borderColor: 'transparent' },
   craveRingOn: { borderColor: colors.green },
   craveImg: { width: '100%', height: '100%', borderRadius: 30 },
   craveText: { fontSize: 12, fontWeight: '600', color: colors.muted },
   craveTextOn: { color: colors.ink, fontWeight: '800' },
-  secRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 24, marginBottom: 2 },
+  secRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 16, marginBottom: 2 },
   secNote: { fontSize: 12, fontWeight: '800', color: colors.green },
   feat: { height: 210, borderRadius: 24, overflow: 'hidden', backgroundColor: colors.line, shadowColor: '#3c2814', shadowOpacity: 0.25, shadowRadius: 20, shadowOffset: { width: 0, height: 14 }, elevation: 6 },
   featTag: { position: 'absolute', top: 14, left: 14, backgroundColor: '#fff', color: colors.green, fontSize: 11, fontWeight: '900', letterSpacing: 0.4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 99, overflow: 'hidden' },
@@ -349,12 +355,12 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     borderRadius: radius.md,
     paddingHorizontal: 14,
-    minHeight: 52,
-    marginTop: 18,
+    minHeight: 48,
+    marginTop: 14,
   },
   searchInput: { flex: 1, fontSize: 15, color: colors.ink, paddingVertical: 12 },
-  toggle: { flexDirection: 'row', gap: 4, backgroundColor: '#e8e4d8', borderRadius: 14, padding: 4, marginTop: 12 },
-  toggleOption: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 44, borderRadius: 11 },
+  toggle: { flexDirection: 'row', gap: 3, backgroundColor: '#e8e4d8', borderRadius: 12, padding: 3, marginTop: 10 },
+  toggleOption: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, minHeight: 38, borderRadius: 10 },
   toggleOn: { backgroundColor: colors.ink },
   soonTag: { fontSize: 10, fontWeight: '900', letterSpacing: 0.6, color: colors.accent, backgroundColor: '#ffe9e1', borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2, overflow: 'hidden' },
   toggleText: { fontSize: 14, fontWeight: '700', color: '#3d3c36' },
@@ -381,7 +387,7 @@ const styles = StyleSheet.create({
     color: colors.muted,
     marginTop: 24,
   },
-  chipsRow: { marginHorizontal: -18, marginTop: 18 },
+  chipsRow: { marginHorizontal: -18, marginTop: 14, flexGrow: 0 },
   chips: { gap: 12, paddingHorizontal: 18 },
   chip: {
     minHeight: 44,
@@ -394,7 +400,7 @@ const styles = StyleSheet.create({
   },
   chipOn: { backgroundColor: colors.ink, borderColor: colors.ink },
   chipText: { fontSize: 14, fontWeight: '700', color: colors.ink },
-  heading: { fontSize: 22, fontWeight: '900', letterSpacing: -0.5, color: colors.ink, marginTop: 26, marginBottom: 2 },
+  heading: { fontSize: 21, fontWeight: '900', letterSpacing: -0.5, color: colors.ink },
   empty: { fontSize: 14, color: colors.muted, marginTop: 10 },
   card: { backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.line, overflow: 'hidden' },
   cover: { height: 170, backgroundColor: colors.line },

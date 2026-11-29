@@ -30,6 +30,8 @@ export type Restaurant = {
   /** True for restaurants that aren't on Punchbook yet; shown greyed out. */
   comingSoon?: boolean;
   menu?: MenuItem[];
+  /** What it serves, lower case (e.g. 'kottu'), for the food circles on Home. */
+  tags?: string[];
   /** Menu tiles; missing for restaurants with a short menu (then categories are used). */
   groups?: MenuGroup[];
 };
