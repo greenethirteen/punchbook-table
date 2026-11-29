@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Amra Leaf menu · round 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#e9e5dc;color:#171713;padding:32px}
+h1.t{font-size:28px;letter-spacing:-.03em}p.s{color:#6b6458;margin:6px 0 24px;max-width:900px;line-height:1.45}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}.lab{font-size:13px;font-weight:800;margin-bottom:10px}
+.ph{width:390px;border-radius:38px;overflow:hidden;border:9px solid #111;box-shadow:0 20px 40px rgba(0,0,0,.2);background:#f6f1e7;position:relative}
+.scr{height:844px;overflow:hidden;position:relative}
+.top{display:flex;align-items:center;gap:12px;padding:54px 18px 0}
+.back{width:40px;height:40px;border-radius:20px;border:1px solid #e4dccb;background:#fff;display:grid;place-items:center;flex:none}
+.logo{width:46px;height:46px;border-radius:12px;object-fit:cover}
+.nm b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}.nm span{font-size:12px;color:#6b6458}
+h2.big{margin:20px 18px 0;font-size:34px;font-weight:800;letter-spacing:-.05em;line-height:1}
+h2.big em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#1f6b45;font-size:40px}
+.search{display:flex;align-items:center;gap:10px;height:46px;margin:14px 18px 0;padding:0 14px;border-radius:14px;background:#fff;border:1px solid #e4dccb;font-size:14px;color:#8a8073}
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:20px 18px 10px}.sec b{font-size:18px;letter-spacing:-.02em}.sec span{font-size:12px;font-weight:700;color:#1f6b45}
+.car{display:flex;gap:12px;padding-left:18px;overflow:hidden}
+.ci{flex:none;width:140px}.ci .im{position:relative}.ci img{width:140px;height:140px;border-radius:20px;object-fit:cover;display:block}
+.plus{position:absolute;right:7px;bottom:7px;width:32px;height:32px;border-radius:16px;background:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
+.ci b{display:block;font-size:13.5px;margin-top:7px}.ci span{font-size:12.5px;color:#6b6458}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px}
+.tile{position:relative;height:100px;border-radius:18px;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72))}
+.tile div{position:absolute;left:12px;bottom:9px;color:#fff;z-index:1}.tile b{display:block;font-size:15.5px}.tile span{font-size:11px;opacity:.85}
+.hero{position:relative;height:150px}.hero img{width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.1) 45%,#f6f1e7)}
+.hero .back{position:absolute;top:52px;left:16px;z-index:2;background:rgba(0,0,0,.4);border:0}
+.ct{padding:0 18px;margin-top:-26px;position:relative}.ct small{font-size:12px;font-weight:700;color:#6b6458}.ct h3{font-size:32px;font-weight:800;letter-spacing:-.05em}.ct h3 span{font-size:15px;font-weight:600;color:#6b6458;letter-spacing:0}
+.chips{display:flex;gap:8px;padding:12px 18px 6px;white-space:nowrap;overflow:hidden;font-size:13px;font-weight:700}
+.chips span{padding:8px 13px;border-radius:99px;background:#fff;border:1px solid #e4dccb}.chips span.on{background:#171713;color:#fff;border-color:#171713}
+.it{display:flex;gap:12px;align-items:center;padding:10px 18px}
+.it img{width:76px;height:76px;border-radius:16px;object-fit:cover;flex:none}
+.it .t{flex:1;border-bottom:1px solid #ece4d4;padding-bottom:12px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.it b{font-size:15px}.it p{font-size:12.5px;color:#6b6458;margin-top:2px}.it .pr{font-size:14px;font-weight:800;margin-top:5px}
+.add{width:32px;height:32px;border-radius:16px;border:1.5px solid #171713;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+.add.on{background:#171713;color:#fff;font-size:14px}
+.bag{position:absolute;left:16px;right:16px;bottom:24px;height:58px;border-radius:18px;background:#ff6b3d;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 18px;font-weight:800;font-size:15px;box-shadow:0 16px 30px -12px rgba(255,107,61,.7)}
+.bag span:last-child{background:rgba(0,0,0,.18);padding:8px 12px;border-radius:12px}
+.note{font-size:13px;color:#6b6458;max-width:390px;margin-top:10px;line-height:1.45}
+</style></head><body>
+<h1 class="t">Amra Leaf menu: round 3</h1>
+<p class="s">“What are you craving?” header, Popular right now, and photo tiles for every group. Every dish row has a photo. Rice, noodles, burgers, curries, seafood, chicken, soups and naan photos are free Unsplash stand-ins until Amra Leaf’s own photos are in.</p>
+<div class="row">
+
+<div><div class="lab">1 · Menu home</div><div class="ph"><div class="scr" style="height:1180px">
+  <div class="top"><span class="back">‹</span><img class="logo" src="/images/pickup/k4.jpg" alt=""><div class="nm"><b>Amra Leaf</b><span>Menu prices · Ready in 20 min</span></div></div>
+  <h2 class="big">What are you <em>craving?</em></h2>
+  <div class="search">🔍&nbsp; Search kottu, biryani, prawns…</div>
+  <div class="sec"><b>Popular right now</b><span>Swipe →</span></div>
+  <div class="car">
+    <div class="ci"><div class="im"><img src="/images/pickup/k4.jpg" alt=""><span class="plus">+</span></div><b>Mix Kottu</b><span>LKR 1,700</span></div>
+    <div class="ci"><div class="im"><img src="https://152403959.cdn6.editmysite.com/uploads/1/5/2/4/152403959/IKJ3EPDAGWB44WYB3OJEIQUW.png?optimize=medium&width=800" alt=""><span class="plus">+</span></div><b>Chicken Cheese Kottu</b><span>LKR 1,400</span></div>
+    <div class="ci"><div class="im"><img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=600&q=70&auto=format&fit=crop" alt=""><span class="plus">+</span></div><b>Chicken Biryani</b><span>LKR 1,900</span></div>
+  </div>
+  <div class="sec"><b>Browse the menu</b></div>
+  <div class="tiles">
+    <div class="tile"><img src="https://152403959.cdn6.editmysite.com/uploads/1/5/2/4/152403959/IKJ3EPDAGWB44WYB3OJEIQUW.png?optimize=medium&width=800" alt=""><div><b>Kottu</b><span>66 dishes</span></div></div>
+    <div class="tile"><img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=600&q=70&auto=format&fit=crop" alt=""><div><b>Rice &amp; Biryani</b><span>26 dishes</span></div></div>
+    <div class="tile"><img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&q=70&auto=format&fit=crop" alt=""><div><b>Noodles &amp; Pasta</b><span>19 dishes</span></div></div>
+    <div class="tile"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=70&auto=format&fit=crop" alt=""><div><b>Burgers &amp; Subs</b><span>21 dishes</span></div></div>
+    <div class="tile"><img src="https://images.unsplash.com/photo-1764304733301-3a9f335f0c67?w=600&q=70&auto=format&fit=crop" alt=""><div><b>Curries</b><span>34 dishes</span></div></div>
+    <div class="tile"><img src="https://images.unsplash.com/photo-1758972572427-fc3d4193bbd2?w=600&q=70&auto=format&fit=crop" alt=""><div><b>Seafood</b><span>19 dishes</span></div></div>
+    <div class="tile"><img src="https://images.unsplash.com/photo-1585703900468-13c7a978ad86?w=600&q=70&auto=format&fit=crop" alt=""><div><b>Chicken &amp; Meat</b><span>28 dishes</span></div></div>
+    <div class="tile"><img src="https://images.unsplash.com/photo-1618449840665-9ed506d73a34?w=600&q=70&auto=format&fit=crop" alt=""><div><b>Starters &amp; Soups</b><span>17 dishes</span></div></div>
+    <div class="tile"><img src="https://images.unsplash.com/photo-1762922425226-8cfe6987e7b0?w=600&q=70&auto=format&fit=crop" alt=""><div><b>Roti, Naan &amp; Sides</b><span>25 dishes</span></div></div>
+    <div class="tile"><img src="/images/menu/m7.jpg" alt=""><div><b>Desserts</b><span>8 dishes</span></div></div>
+  </div>
+</div></div><p class="note">The full home screen, top to bottom (taller than a phone so you can see it all).</p></div>
+
+<div><div class="lab">2 · After tapping Kottu</div><div class="ph"><div class="scr">
+  <div class="hero"><img src="https://152403959.cdn6.editmysite.com/uploads/1/5/2/4/152403959/IKJ3EPDAGWB44WYB3OJEIQUW.png?optimize=medium&width=800" alt=""><span class="back" style="color:#fff">‹</span></div>
+  <div class="ct"><small>Amra Leaf</small><h3>Kottu <span>66 dishes</span></h3></div>
+  <div class="chips"><span class="on">Classic</span><span>Cheese</span><span>String hopper</span><span>Dolphin</span><span>Tandoori</span></div>
+  <div class="it"><img src="/images/pickup/k4.jpg" alt=""><div class="t"><b>Mix Kottu</b><p>Chicken, beef, egg and vegetables</p><div class="pr">LKR 1,700</div></div><span class="add on">1</span></div>
+  <div class="it"><img src="https://152403959.cdn6.editmysite.com/uploads/1/5/2/4/152403959/IKJ3EPDAGWB44WYB3OJEIQUW.png?optimize=medium&width=800" alt=""><div class="t"><b>Chicken Kottu</b><p>Chopped roti, chicken, vegetables</p><div class="pr">LKR 1,150</div></div><span class="add">+</span></div>
+  <div class="it"><img src="https://images.unsplash.com/photo-1742281095650-dd3c50c08772?w=600&q=70&auto=format&fit=crop" alt=""><div class="t"><b>Beef Kottu</b><p>Chopped roti, beef, vegetables</p><div class="pr">LKR 1,150</div></div><span class="add">+</span></div>
+  <div class="it"><img src="https://images.unsplash.com/photo-1758972572427-fc3d4193bbd2?w=600&q=70&auto=format&fit=crop" alt=""><div class="t"><b>Prawns Kottu</b><p>Chopped roti, prawns, vegetables</p><div class="pr">LKR 1,150</div></div><span class="add">+</span></div>
+  <div class="it"><img src="/images/pickup/k4.jpg" alt=""><div class="t"><b>Egg Kottu</b><p>Chopped roti, egg, vegetables</p><div class="pr">LKR 990</div></div><span class="add">+</span></div>
+  <div class="bag"><span>View bag · 1 item</span><span>LKR 1,700</span></div>
+</div></div><p class="note">Every dish has a photo and a one-line description. Until real photos arrive, variants share their dish type’s photo.</p></div>
+
+</div>
+</body></html>
