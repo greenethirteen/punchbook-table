@@ -56,7 +56,12 @@ export default function RestaurantScreen() {
     const p = menu.filter(m => m.popular);
     return p.length ? p : menu.filter(m => m.image).slice(0, 8);
   }, [menu]);
-  const subs = useMemo(() => (group ? [...new Set(menu.filter(m => m.category === group).map(m => m.sub).filter(Boolean) as string[])] : []), [menu, group]);
+  // "Classic" first, then the menu's own order.
+  const subs = useMemo(() => {
+    if (!group) return [];
+    const all = [...new Set(menu.filter(m => m.category === group).map(m => m.sub).filter(Boolean) as string[])];
+    return all.sort((a, b) => (b === 'Classic' ? 1 : 0) - (a === 'Classic' ? 1 : 0));
+  }, [menu, group]);
   const q = query.trim().toLowerCase();
   const list = q
     ? menu.filter(m => `${m.name} ${m.desc} ${m.category} ${m.sub ?? ''}`.toLowerCase().includes(q))
