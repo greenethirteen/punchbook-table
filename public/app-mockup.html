@@ -15,7 +15,7 @@ h2.g{font-size:18px;margin:8px 0 12px}
 .serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#1f6b45}
 .search{display:flex;align-items:center;gap:9px;height:46px;padding:0 14px;border-radius:14px;background:#fff;border:1px solid #e4dccb;font-size:14px;color:#8a8073}
 .seg{display:inline-flex;padding:3px;border-radius:99px;background:#e8e2d4;font-size:12.5px;font-weight:700}
-.seg span{padding:6px 11px;border-radius:99px;display:inline-flex;align-items:center;gap:5px;color:#8a8073}
+.seg span{white-space:nowrap;padding:6px 11px;border-radius:99px;display:inline-flex;align-items:center;gap:5px;color:#8a8073}
 .seg span.on{background:#171713;color:#fff}
 .seg i{font-style:normal;font-size:9px;font-weight:900;color:#ff6b3d;letter-spacing:.04em}
 .loc{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:#6b6458}
@@ -51,7 +51,7 @@ h2.g{font-size:18px;margin:8px 0 12px}
   <div class="sb"><span>9:44</span><span>●●● 14</span></div>
   <div style="padding:14px 16px 0;display:flex;justify-content:space-between;align-items:center">
     <div><div class="wm">punchbook<b>.</b></div><div class="loc" style="margin-top:3px">📍 Negombo</div></div>
-    <div class="seg"><span class="on">🛍 Pickup</span><span>Delivery <i>SOON</i></span></div>
+    <div class="seg"><span class="on">Pickup</span><span>Delivery <i>SOON</i></span></div>
   </div>
   <div style="padding:14px 16px 0;font-size:27px;font-weight:800;letter-spacing:-.05em;line-height:1.02">Hungry? Pick up at <span class="serif" style="font-size:32px">menu prices.</span></div>
   <div style="padding:12px 16px 0"><div class="search">🔍&nbsp; Search restaurants or food</div></div>
@@ -67,7 +67,7 @@ h2.g{font-size:18px;margin:8px 0 12px}
     <div class="wm">punchbook<b>.</b></div><span class="chip">📍 Negombo</span>
   </div>
   <div style="padding:16px 16px 0;font-size:26px;font-weight:800;letter-spacing:-.05em;line-height:1.02">Hungry? <span class="serif" style="font-size:31px">Pick up at menu prices.</span></div>
-  <div style="padding:12px 16px 0;display:flex;gap:8px;align-items:center"><div class="search" style="flex:1">🔍&nbsp; Search food</div><div class="seg" style="flex:none"><span class="on">Pickup</span><span>Delivery <i>SOON</i></span></div></div>
+  <div style="padding:12px 16px 0;display:flex;gap:8px;align-items:center"><div class="search" style="flex:1;white-space:nowrap">🔍&nbsp; Search</div><div class="seg" style="flex:none"><span class="on">Pickup</span><span>Delivery <i>SOON</i></span></div></div>
   <div class="cats"><div class="cat"><img src="/images/pickup/k4.jpg" alt="">Kottu</div><div class="cat"><img src="/images/menu/m2.jpg" alt="">Seafood</div><div class="cat"><img src="/images/menu/m7.jpg" alt="">Waffles</div><div class="cat"><img src="/images/menu/m5.jpg" alt="">Coffee</div><div class="cat"><img src="/images/pickup/k1.jpg" alt="">Hoppers</div></div>
   <div class="sec"><b>Restaurants</b><span>Menu prices</span></div>
   <div class="feat"><img src="https://152403959.cdn6.editmysite.com/uploads/1/5/2/4/152403959/IKJ3EPDAGWB44WYB3OJEIQUW.png?optimize=medium&width=800" alt=""><span class="closed">Closed</span><div class="m"><div><b>Amra Leaf</b><span>Sri Lankan · Kottu · Seafood</span></div><div class="mins">20<small>min</small></div></div></div>
@@ -89,7 +89,7 @@ h2.g{font-size:18px;margin:8px 0 12px}
   <div style="padding:12px 16px 0"><div class="search">🔍&nbsp; Search kottu, biryani, prawns…</div></div>
   <div class="sec"><b>Popular right now</b></div>
   <div class="pop"><div><img src="https://images.unsplash.com/photo-1766589221606-08bc21fa1acd?w=500&q=70&auto=format&fit=crop" alt=""><b>Buffalo Chicken</b><span>LKR 990</span></div><div><img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=500&q=70&auto=format&fit=crop" alt=""><b>Chicken Fried Rice</b><span>LKR 1,150</span></div><div><img src="/images/pickup/k4.jpg" alt=""><b>Chicken Kottu</b><span>LKR 1,150</span></div></div>
-  <div class="cbar"><b>Closed right now.</b> Browse the menu anytime.</div>
+  <div class="cbar"><span><b>Closed right now.</b> Browse the menu anytime.</span></div>
 </div><p class="note">Big name over a full-width food photo, with the Closed pill above it. Info chips sit under the photo.</p></div>
 
 <div><div class="lab">Menu 2 · Clean header, big name</div><div class="ph">
@@ -104,7 +104,7 @@ h2.g{font-size:18px;margin:8px 0 12px}
   <div class="pop"><div><img src="https://images.unsplash.com/photo-1766589221606-08bc21fa1acd?w=500&q=70&auto=format&fit=crop" alt=""><b>Buffalo Chicken</b><span>LKR 990</span></div><div><img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=500&q=70&auto=format&fit=crop" alt=""><b>Chicken Fried Rice</b><span>LKR 1,150</span></div><div><img src="/images/pickup/k4.jpg" alt=""><b>Chicken Kottu</b><span>LKR 1,150</span></div></div>
   <div class="sec"><b>Browse the menu</b></div>
   <div class="tiles"><div class="tile"><img src="/images/pickup/k4.jpg" alt=""><div><b>Kottu</b><span>66 dishes</span></div></div><div class="tile"><img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=500&q=70&auto=format&fit=crop" alt=""><div><b>Rice &amp; Biryani</b><span>26 dishes</span></div></div></div>
-  <div class="cbar"><b>Closed right now.</b> Browse the menu anytime.</div>
+  <div class="cbar"><span><b>Closed right now.</b> Browse the menu anytime.</span></div>
 </div><p class="note">No banner. A bigger name next to the restaurant’s photo, with the Closed pill top right. More of the menu fits on screen.</p></div>
 </div>
 </body></html>
