@@ -243,7 +243,7 @@ home(){const sorted=[...R].sort((a,b)=>canOrder(b)-canOrder(a)||((b.menu||[]).le
   <div class="rule"><span>NEGOMBO</span><span>${R.length} PLACES · PICKUP</span></div>
   ${sorted.map(r=>{const[st,t]=statusOf(r);const sig=signature(r);const dim=!(r.menu||[]).length;
     return `<button class="ent ${dim?'dim':''}" onclick="go({v:'rest',id:'${r.id}'})"><div class="nm"><span style="font-size:${anSize(r.name,58,300)}px">${esc(r.name)}</span><em class="${st}">${t.toUpperCase()}</em></div>
-    ${sig.length?`<div class="kf">Known for <b>${sig.slice(0,3).map(i=>esc(i.name)).join(' · ')}</b></div><div class="th">${sig.slice(0,4).map(i=>`<img src="${esc(i.image)}" alt="">`).join('')}</div>`:`<div class="kf">${esc(r.cuisine)}</div>`}</button>`}).join('')}`},
+    ${sig.length?`<div class="kf">Known for <b>${sig.slice(0,3).map(i=>esc(i.name)).join(' · ')}</b></div>`:`<div class="kf">${esc(r.cuisine)}</div>`}</button>`}).join('')}`},
 rest(s){const r=R.find(x=>x.id===s.id);const[st,t]=statusOf(r);const sig=signature(r).slice(0,6);const m=r.menu||[];const sigIds=new Set(sig.map(i=>i.id));
   const cats={};m.filter(i=>!sigIds.has(i.id)).forEach(i=>(cats[i.category]=cats[i.category]||[]).push(i));
   return `<div class="rhero"><img src="${esc(r.cover)}" alt=""><button class="back" aria-label="Back" onclick="back()">‹</button><h1 style="font-size:${anSize(r.name,84,340)}px">${esc(r.name)}</h1></div>
