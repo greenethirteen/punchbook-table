@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Punchbook app concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;600;700;800&family=Anton&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+body{font-family:Inter,system-ui,sans-serif;background:#e9e5dc;color:#171713;min-height:100vh}
+.top{max-width:900px;margin:0 auto;padding:22px 16px 14px;text-align:center}
+.top h1{font-size:22px;letter-spacing:-.03em}.top p{color:#6b6458;font-size:13.5px;margin-top:4px}
+.pick{display:inline-flex;margin-top:12px;padding:4px;border-radius:99px;background:#d9d2c3;gap:2px}
+.pick button{padding:10px 16px;border-radius:99px;font-weight:800;font-size:13.5px;color:#4d463c}
+.pick button.on{background:#171713;color:#fff}
+.stage{display:flex;justify-content:center;padding:0 16px 40px}
+.phone{width:390px;height:844px;border-radius:46px;border:10px solid #111;overflow:hidden;position:relative;box-shadow:0 24px 50px rgba(0,0,0,.25)}
+@media (max-width:440px){.top{padding:12px 12px 8px}.top p{display:none}.stage{padding:0}.phone{width:100vw;height:calc(100dvh - 92px);border:0;border-radius:0;box-shadow:none}}
+.scr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:110px}
+.scr::-webkit-scrollbar{display:none}
+.toast{position:absolute;left:50%;top:60px;transform:translate(-50%,-20px);opacity:0;transition:.25s;background:#171713;color:#fff;font-weight:700;font-size:13px;padding:10px 14px;border-radius:12px;z-index:30;white-space:nowrap;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.bagbar{position:absolute;left:14px;right:14px;bottom:18px;z-index:20;display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:0 18px;border-radius:18px;font-weight:800;font-size:15px}
+.load{display:grid;place-items:center;height:100%;font-weight:700;color:#6b6458}
+
+/* ---------- Design 4: Cravings ---------- */
+.cr{background:#ffd27a;color:#111;font-family:Archivo,system-ui,sans-serif}
+.cr .scr{padding:52px 16px 120px}
+.cr .bk{font-family:'Archivo Black',sans-serif;letter-spacing:-.04em}
+.cr .row{display:flex;justify-content:space-between;align-items:center}
+.cr .wm{font-family:'Archivo Black',sans-serif;font-size:22px;letter-spacing:-.04em}
+.cr .chipb{min-height:44px;padding:0 14px;background:#fff;border:2.5px solid #111;border-radius:12px;box-shadow:3px 3px 0 #111;font-weight:800;font-size:13px}
+.cr h1{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:46px;line-height:.92;letter-spacing:-.04em;margin-top:22px}
+.cr .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.cr .tile{position:relative;height:128px;border:2.5px solid #111;border-radius:20px;box-shadow:4px 4px 0 #111;overflow:hidden;text-align:left;transition:transform .08s,box-shadow .08s}
+.cr .tile:active,.cr .press:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #111}
+.cr .tile img{position:absolute;right:-22px;bottom:-22px;width:104px;height:104px;border-radius:52px;object-fit:cover;border:2.5px solid #111}
+.cr .tile b{position:absolute;left:14px;top:12px;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:21px;line-height:1;letter-spacing:-.03em;max-width:110px}
+.cr .tile small{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:800}
+.cr .lbl{margin-top:22px;font-weight:800;font-size:13px;display:flex;justify-content:space-between}
+.cr .seg{margin-top:8px;display:grid;grid-template-columns:repeat(3,1fr);border:2.5px solid #111;border-radius:14px;overflow:hidden;background:#fff}
+.cr .seg button{min-height:48px;font-weight:800;font-size:14px;border-right:2.5px solid #111}.cr .seg button:last-child{border-right:0}
+.cr .seg button.on{background:#111;color:#fff}
+.cr .seg small{display:block;font-size:10.5px;font-weight:600;opacity:.7}
+.cr .places{display:flex;gap:10px;overflow-x:auto;margin:10px -16px 0;padding:0 16px 6px;scrollbar-width:none}
+.cr .place{flex:none;width:150px;border:2.5px solid #111;border-radius:16px;background:#fff;box-shadow:3px 3px 0 #111;overflow:hidden;text-align:left}
+.cr .place img{width:100%;height:84px;object-fit:cover;display:block;border-bottom:2.5px solid #111}
+.cr .place div{padding:8px 10px 10px}.cr .place b{display:block;font-size:14px;font-weight:800}.cr .place span{font-size:11.5px;font-weight:600;color:#4d463c}
+.cr .back{width:46px;height:46px;border-radius:14px;border:2.5px solid #111;background:#fff;box-shadow:3px 3px 0 #111;display:grid;place-items:center;font-size:22px;font-weight:800}
+.cr .hdr{display:flex;align-items:center;gap:12px}
+.cr .h2{font-family:'Archivo Black',sans-serif;font-size:34px;line-height:.95;letter-spacing:-.04em}
+.cr .sub{font-size:13px;font-weight:700;color:#4d463c;margin-top:4px}
+.cr .rgrp{margin-top:20px}
+.cr .rname{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;background:#111;color:#fff;border-radius:12px 12px 0 0;font-weight:800;font-size:14px}
+.cr .rname span{font-size:11.5px;font-weight:700;opacity:.8}
+.cr .dl{border:2.5px solid #111;border-top:0;border-radius:0 0 14px 14px;background:#fff;overflow:hidden}
+.cr .dish{display:flex;gap:12px;align-items:center;padding:10px 12px;border-top:2px solid #eee4cf}
+.cr .dish:first-child{border-top:0}
+.cr .dish img{width:62px;height:62px;border-radius:12px;object-fit:cover;border:2px solid #111;flex:none}
+.cr .dish .t{flex:1;min-width:0}.cr .dish b{display:block;font-size:14.5px;font-weight:800}.cr .dish .p{font-size:13px;font-weight:700;color:#4d463c;margin-top:2px}
+.cr .add{width:44px;height:44px;border-radius:12px;border:2.5px solid #111;background:#ff6b3d;font-size:22px;font-weight:800;flex:none;box-shadow:2px 2px 0 #111}
+.cr .add[disabled]{background:#eee;color:#999;box-shadow:none;border-color:#bbb;cursor:default}
+.cr .empty{margin-top:30px;padding:20px;border:2.5px dashed #111;border-radius:16px;font-weight:700;text-align:center}
+.cr .bagbar{background:#111;color:#fff;border:2.5px solid #111;box-shadow:4px 4px 0 #ff6b3d}
+.cr .surprise{margin-top:18px;border:2.5px solid #111;border-radius:22px;background:#fff;box-shadow:5px 5px 0 #111;overflow:hidden}
+.cr .surprise img{width:100%;height:260px;object-fit:cover;display:block;border-bottom:2.5px solid #111}
+.cr .surprise .in{padding:16px}
+.cr .big{min-height:54px;border:2.5px solid #111;border-radius:14px;font-weight:800;font-size:15px;box-shadow:3px 3px 0 #111;flex:1}
+.cr .hero{height:190px;border:2.5px solid #111;border-radius:22px;overflow:hidden;margin-top:16px;box-shadow:4px 4px 0 #111;position:relative}
+.cr .hero img{width:100%;height:100%;object-fit:cover}
+.cr .tag{display:inline-block;margin-top:8px;padding:4px 10px;border:2px solid #111;border-radius:99px;font-size:12px;font-weight:800;background:#fff}
+.cr .tag.red{background:#ffb3a7}
+.cr .sigs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.cr .sig{border:2.5px solid #111;border-radius:16px;background:#fff;overflow:hidden;box-shadow:3px 3px 0 #111;text-align:left;position:relative}
+.cr .sig img{width:100%;height:110px;object-fit:cover;display:block;border-bottom:2.5px solid #111}
+.cr .sig div{padding:8px 10px 10px}.cr .sig b{display:block;font-size:13.5px;font-weight:800;line-height:1.15;padding-right:34px}.cr .sig span{font-size:12.5px;font-weight:700;color:#4d463c}
+.cr .sig .add{position:absolute;right:8px;bottom:8px;width:36px;height:36px;font-size:18px}
+.cr .grpb{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 12px;border:2.5px solid #111;border-radius:14px;background:#fff;margin-top:10px;font-weight:800;font-size:15px}
+.cr .grpb+.dl{margin-top:-4px;border-top:2.5px solid #111;border-radius:0 0 14px 14px}
+.cr .bagl .dish b{font-size:14px}
+.cr .qty{display:flex;align-items:center;gap:6px}.cr .qty button{width:34px;height:34px;border:2px solid #111;border-radius:10px;background:#fff;font-weight:800}
+.cr .sum{margin-top:14px;padding:14px;border:2.5px solid #111;border-radius:14px;background:#fff;font-weight:700;font-size:14px}
+.cr .sum div{display:flex;justify-content:space-between;margin-top:6px}.cr .sum div:first-child{margin-top:0}.cr .sum .tot{font-size:17px;font-weight:800;border-top:2px solid #111;padding-top:8px;margin-top:10px}
+.cr .done{text-align:center;padding-top:60px}
+.cr .code{display:inline-block;margin-top:18px;font-family:'Archivo Black',sans-serif;font-size:54px;letter-spacing:.04em;padding:10px 22px;border:3px solid #111;border-radius:18px;background:#fff;box-shadow:5px 5px 0 #111}
+
+/* ---------- Design 6: Restaurant board ---------- */
+.bd{background:#1f6b45;color:#f6f1e7}
+.bd .scr{padding:52px 18px 120px}
+.bd .row{display:flex;justify-content:space-between;align-items:center}
+.bd .wm{font-weight:800;font-size:21px;letter-spacing:-.05em}.bd .wm i{font-style:normal;color:#ffd27a}
+.bd .rule{margin-top:16px;display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.16em;color:rgba(246,241,231,.78);border-top:1.5px solid rgba(246,241,231,.35);border-bottom:1.5px solid rgba(246,241,231,.35);padding:9px 0}
+.bd .an{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400}
+.bd .ent{display:block;width:100%;text-align:left;padding:14px 0 14px;border-bottom:1.5px solid rgba(246,241,231,.22)}
+.bd .ent .nm{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.bd .ent .nm span{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.98;color:#ffd27a}
+.bd .ent .nm em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.1em;padding:5px 8px;border-radius:6px;white-space:nowrap;margin-top:6px}
+.bd .ent .nm em.open{background:#ffd27a;color:#171713}.bd .ent .nm em.shut{border:1.5px solid rgba(246,241,231,.6);color:#f6f1e7}.bd .ent .nm em.soon{border:1.5px dashed rgba(246,241,231,.5);color:rgba(246,241,231,.75)}
+.bd .ent .kf{margin-top:8px;font-size:13px;line-height:1.4;color:rgba(246,241,231,.85)}
+.bd .ent .kf b{color:#f6f1e7;font-weight:700}
+.bd .ent .th{display:flex;gap:6px;margin-top:10px}
+.bd .ent .th img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.bd .ent.dim .nm span{color:rgba(246,241,231,.5)}
+.bd .back{width:44px;height:44px;border-radius:22px;border:1.5px solid rgba(246,241,231,.5);display:grid;place-items:center;font-size:22px;font-weight:700}
+.bd .rhero{position:relative;margin:-52px -18px 0;height:340px;overflow:hidden}
+.bd .rhero img{width:100%;height:100%;object-fit:cover}
+.bd .rhero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(31,107,69,.2) 55%,#1f6b45)}
+.bd .rhero .back{position:absolute;top:52px;left:18px;z-index:2;background:rgba(0,0,0,.3);border-color:rgba(255,255,255,.5)}
+.bd .rhero h1{position:absolute;left:18px;right:18px;bottom:6px;z-index:2;font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;line-height:.92;color:#ffd27a}
+.bd .meta{font-size:13px;color:rgba(246,241,231,.85);margin-top:8px;line-height:1.45}
+.bd .sh{margin-top:24px;font-size:11px;font-weight:800;letter-spacing:.16em;color:rgba(246,241,231,.75);display:flex;justify-content:space-between}
+.bd .kfl{margin-top:10px;display:flex;flex-direction:column;gap:12px}
+.bd .kfi{display:flex;gap:12px;align-items:center;background:#f6f1e7;color:#171713;border-radius:18px;padding:8px;text-align:left}
+.bd .kfi img{width:88px;height:88px;border-radius:12px;object-fit:cover;flex:none}
+.bd .kfi .t{flex:1;min-width:0}.bd .kfi b{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;font-size:21px;line-height:1;display:block}
+.bd .kfi .p{font-size:13px;font-weight:700;color:#6b6458;margin-top:4px}
+.bd .kfi .n{font-family:Anton,sans-serif;font-size:13px;color:#1f6b45}
+.bd .add{width:44px;height:44px;border-radius:22px;background:#1f6b45;color:#fff;font-size:22px;font-weight:700;flex:none}
+.bd .add[disabled]{background:#cfc6b4;cursor:default}
+.bd .grpb{width:100%;display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1.5px solid rgba(246,241,231,.22);font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:26px;text-align:left}
+.bd .grpb small{font-family:Inter,sans-serif;font-size:12px;font-weight:800;color:rgba(246,241,231,.7)}
+.bd .ml{padding:4px 0 10px}
+.bd .mi{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(246,241,231,.2)}
+.bd .mi .t{flex:1;min-width:0;font-size:14.5px;font-weight:600}.bd .mi .p{font-size:13px;font-weight:700;color:rgba(246,241,231,.75)}
+.bd .mi .add{width:36px;height:36px;font-size:18px;background:#f6f1e7;color:#1f6b45}
+.bd .bagbar{background:#ffd27a;color:#171713}
+.bd .soonbox{margin-top:22px;padding:18px;border:1.5px dashed rgba(246,241,231,.5);border-radius:16px;font-size:14px;line-height:1.5}
+.bd .qty{display:flex;align-items:center;gap:6px}.bd .qty button{width:34px;height:34px;border-radius:17px;background:#f6f1e7;color:#1f6b45;font-weight:800}
+.bd .sum{margin-top:18px;padding:16px;border-radius:16px;background:#f6f1e7;color:#171713;font-weight:600;font-size:14px}
+.bd .sum div{display:flex;justify-content:space-between;margin-top:6px}.bd .sum div:first-child{margin-top:0}.bd .sum .tot{font-weight:800;font-size:17px;border-top:1.5px solid #d9ccb3;padding-top:8px;margin-top:10px}
+.bd .big{width:100%;min-height:56px;border-radius:16px;background:#ffd27a;color:#171713;font-weight:800;font-size:15.5px;margin-top:14px}
+.bd .done{text-align:center;padding-top:70px}
+.bd .code{font-family:Anton,sans-serif;font-size:96px;line-height:1;color:#ffd27a;margin-top:12px;letter-spacing:.03em}
+.note{font-size:12px;opacity:.8;margin-top:10px;line-height:1.45}
+</style></head><body>
+<div class="top">
+  <h1>Punchbook app: two directions</h1>
+  <p>Working mockups using your live restaurants and menus. Tap around. Nothing here places a real order.</p>
+  <div class="pick" role="tablist">
+    <button id="t-cr" class="on" onclick="setDesign('cr')">4 · Cravings</button>
+    <button id="t-bd" onclick="setDesign('bd')">6 · Restaurant board</button>
+  </div>
+</div>
+<div class="stage"><div class="phone cr" id="phone"><div class="load">Loading menus…</div></div></div>
+
+<script>
+const LKR=n=>'LKR '+Number(n).toLocaleString('en-US');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let R=[];               // restaurants (with menus)
+let design='cr';
+let stack=[{v:'home'}];  // screen stack
+let hunger=null;         // snack | meal | feast
+let bag={rid:null,items:{}}; // id -> qty
+let open={};             // expanded menu groups
+let surpriseId=null;
+
+const CRAVES=[
+  {id:'kottu',name:'Kottu',bg:'#ff6b3d',img:'/images/pickup/k4.jpg',re:/kottu/i},
+  {id:'rice',name:'Rice & Biryani',bg:'#8fd19e',img:'https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=400&q=70&auto=format&fit=crop',re:/biryani|fried rice|nasi|rice/i},
+  {id:'sea',name:'Seafood',bg:'#9cc8ff',img:'/images/menu/m2.jpg',re:/prawn|cuttlefish|fish|seafood|crab|calamari|cuttle/i},
+  {id:'burg',name:'Burgers & Bites',bg:'#fff',img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=70&auto=format&fit=crop',re:/burger|slider|sandwich|sub\b|wings|nugget|fries/i},
+  {id:'sweet',name:'Sweet',bg:'#ffb3c7',img:'/images/menu/m7.jpg',re:/waffle|cake|brownie|watalappam|ice cream|pudding|dessert|blast/i,cat:/dessert|waffle/i},
+];
+const HUNGER={snack:[0,1000],meal:[1000,2000],feast:[2000,1e9]};
+
+function allDishes(){return R.flatMap(r=>(r.menu||[]).filter(i=>i.available!==false).map(i=>({...i,r})))}
+function signature(r){const m=r.menu||[];let s=m.filter(i=>i.popular);if(!s.length)s=m.filter(i=>/popular/i.test(i.category));return s}
+function fitsHunger(i){if(!hunger)return true;const[a,b]=HUNGER[hunger];return i.price>=a&&i.price<b}
+function craveDishes(c){return allDishes().filter(i=>(c.re.test(i.name)||(c.cat&&c.cat.test(i.category||'')))&&fitsHunger(i))}
+function canOrder(r){return !r.comingSoon&&(r.menu||[]).length>0}
+function statusOf(r){if(r.comingSoon||!(r.menu||[]).length)return['soon','Coming soon'];return r.accepting?['open','Open']:['shut','Closed now']}
+function findItem(id){for(const r of R)for(const i of r.menu||[])if(i.id===id)return{...i,r};return null}
+function bagCount(){return Object.values(bag.items).reduce((a,b)=>a+b,0)}
+function bagTotal(){return Object.entries(bag.items).reduce((s,[id,q])=>s+(findItem(id)?.price||0)*q,0)}
+function bagRest(){return R.find(r=>r.id===bag.rid)}
+
+function toast(t){const el=document.getElementById('toast');if(!el)return;el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),1600)}
+function add(id){const it=findItem(id);if(!it||!canOrder(it.r))return;let msg='Added '+it.name;
+  if(bag.rid&&bag.rid!==it.r.id){bag={rid:null,items:{}};msg='New bag from '+it.r.name}
+  bag.rid=it.r.id;bag.items[id]=(bag.items[id]||0)+1;render();toast(msg)}
+function qty(id,d){bag.items[id]=(bag.items[id]||0)+d;if(bag.items[id]<=0)delete bag.items[id];if(!bagCount())bag.rid=null;render()}
+function go(v){stack.push(v);render(true)}
+function back(){if(stack.length>1)stack.pop();render(true)}
+function home(){stack=[{v:'home'}];render(true)}
+function setDesign(d){design=d;document.getElementById('t-cr').classList.toggle('on',d==='cr');document.getElementById('t-bd').classList.toggle('on',d==='bd');
+  const ph=document.getElementById('phone');ph.className='phone '+d;stack=[{v:'home'}];render(true)}
+function setHunger(h){hunger=hunger===h?null:h;render()}
+function surprise(){const pool=allDishes().filter(i=>canOrder(i.r)&&fitsHunger(i));if(!pool.length)return;let p;do{p=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&p.id===surpriseId);surpriseId=p.id;
+  if(stack[stack.length-1].v==='surprise')render();else go({v:'surprise'})}
+function toggleGrp(k){open[k]=!open[k];render()}
+function place(){const code=String(Math.floor(1000+Math.random()*9000));const r=bagRest();stack=[{v:'home'},{v:'done',code,rid:r.id,prep:r.prepMinutes}];bag={rid:null,items:{}};render(true)}
+
+/* ---------- shared bits ---------- */
+function bagBar(){const n=bagCount();if(!n)return'';const cur=stack[stack.length-1].v;if(cur==='bag'||cur==='done')return'';
+  return `<button class="bagbar" onclick="go({v:'bag'})"><span>View bag · ${n} item${n>1?'s':''}</span><span>${LKR(bagTotal())}</span></button>`}
+function addBtn(i){return `<button class="add" aria-label="Add ${esc(i.name)}" ${canOrder(i.r)?'':'disabled'} onclick="event.stopPropagation();add('${i.id}')">+</button>`}
+
+/* ---------- Design 4: Cravings ---------- */
+const CR={
+home(){const live=R.filter(canOrder);
+  return `<div class="row"><div class="wm">punchbook.</div><button class="chipb press">Negombo</button></div>
+  <h1>What are<br>you craving?</h1>
+  <div class="grid">${CRAVES.map(c=>{const n=craveDishes(c).length;return `<button class="tile" style="background:${c.bg}" onclick="go({v:'crave',id:'${c.id}'})"><img src="${c.img}" alt=""><b>${c.name}</b><small>${n} dish${n===1?'':'es'}</small></button>`}).join('')}
+  <button class="tile" style="background:#111;color:#fff" onclick="surprise()"><b style="color:#fff">Surprise<br>me</b><small style="color:#ffd27a">random pick</small></button></div>
+  <div class="lbl"><span>How hungry?</span>${hunger?`<button style="font-weight:800;text-decoration:underline" onclick="setHunger('${hunger}')">clear</button>`:''}</div>
+  <div class="seg">${['snack','meal','feast'].map(h=>`<button class="${hunger===h?'on':''}" onclick="setHunger('${h}')">${h[0].toUpperCase()+h.slice(1)}<small>${h==='snack'?'under 1,000':h==='meal'?'1,000–2,000':'2,000+'}</small></button>`).join('')}</div>
+  <div class="lbl" style="margin-top:24px"><span>Or go straight to a place</span></div>
+  <div class="places">${R.map(r=>{const[s,t]=statusOf(r);return `<button class="place press" onclick="go({v:'rest',id:'${r.id}'})"><img src="${esc(r.cover)}" alt=""><div><b>${esc(r.name)}</b><span>${t}</span></div></button>`}).join('')}</div>`},
+crave(s){const c=CRAVES.find(x=>x.id===s.id);const ds=craveDishes(c);const by={};ds.forEach(d=>(by[d.r.id]=by[d.r.id]||[]).push(d));
+  const groups=Object.values(by).sort((a,b)=>canOrder(b[0].r)-canOrder(a[0].r));
+  return `<div class="hdr"><button class="back" aria-label="Back" onclick="back()">‹</button><div><div class="h2">${c.name}</div><div class="sub">${ds.length} dishes${hunger?' · '+hunger:''} · by restaurant</div></div></div>
+  ${groups.length?groups.map(g=>{const r=g[0].r;const[st,t]=statusOf(r);const sig=new Set(signature(r).map(i=>i.id));g.sort((a,b)=>sig.has(b.id)-sig.has(a.id));
+    return `<div class="rgrp"><button class="rname" onclick="go({v:'rest',id:'${r.id}'})">${esc(r.name)} ›<span>${t}</span></button><div class="dl">${g.slice(0,8).map(i=>`<div class="dish"><img src="${esc(i.image)}" alt=""><div class="t"><b>${esc(i.name)}</b><div class="p">${LKR(i.price)}${sig.has(i.id)?' · <span style="color:#c2410c">★ known for</span>':''}</div></div>${addBtn(i)}</div>`).join('')}${g.length>8?`<button class="dish" style="width:100%;font-weight:800;justify-content:center" onclick="go({v:'rest',id:'${r.id}'})">+${g.length-8} more at ${esc(r.name)}</button>`:''}</div></div>`}).join('')
+  :`<div class="empty">Nothing ${hunger?'at that hunger level ':''}yet.${hunger?`<br><button style="text-decoration:underline;font-weight:800;margin-top:8px" onclick="setHunger('${hunger}')">Clear "${hunger}"</button>`:''}</div>`}`},
+surprise(){const i=findItem(surpriseId);if(!i)return'';
+  return `<div class="hdr"><button class="back" aria-label="Back" onclick="back()">‹</button><div class="h2">How about…</div></div>
+  <div class="surprise"><img src="${esc(i.image)}" alt=""><div class="in"><div class="bk" style="font-size:28px;line-height:1">${esc(i.name)}</div><div class="sub" style="font-size:14px">${esc(i.r.name)} · ${LKR(i.price)}</div>
+  <div style="display:flex;gap:10px;margin-top:16px"><button class="big" style="background:#fff" onclick="surprise()">Another</button><button class="big" style="background:#ff6b3d" onclick="add('${i.id}')">Add to bag</button></div></div></div>`},
+rest(s){const r=R.find(x=>x.id===s.id);const[st,t]=statusOf(r);const sig=signature(r).slice(0,6);const m=r.menu||[];
+  const cats={};m.forEach(i=>(cats[i.category]=cats[i.category]||[]).push(i));
+  return `<div class="hdr"><button class="back" aria-label="Back" onclick="back()">‹</button><div style="min-width:0"><div class="h2" style="font-size:30px">${esc(r.name)}</div></div></div>
+  <div class="hero"><img src="${esc(r.cover)}" alt=""></div>
+  <div class="sub" style="margin-top:12px">${esc(r.area)} · ${esc(r.cuisine)}</div>
+  <span class="tag ${st==='open'?'':'red'}">${t}${canOrder(r)?' · ready in ~'+r.prepMinutes+' min':''}</span>
+  ${!m.length?`<div class="empty">${esc(r.name)} is joining Punchbook soon.<br>Menu coming shortly.</div>`:`
+  ${sig.length?`<div class="lbl" style="margin-top:20px"><span>★ Known for</span></div><div class="sigs">${sig.map(i0=>{const i={...i0,r};return `<div class="sig"><img src="${esc(i.image)}" alt=""><div><b>${esc(i.name)}</b><span>${LKR(i.price)}</span></div>${addBtn(i)}</div>`}).join('')}</div>`:''}
+  <div class="lbl" style="margin-top:22px"><span>Full menu · ${m.length}</span></div>
+  ${Object.entries(cats).map(([c,items],ci)=>{const k=r.id+'|'+ci;return `<button class="grpb" onclick="toggleGrp('${k}')"><span>${esc(c)}</span><span>${items.length} ${open[k]?'−':'+'}</span></button>${open[k]?`<div class="dl">${items.map(i0=>{const i={...i0,r};return `<div class="dish"><img src="${esc(i.image)}" alt=""><div class="t"><b>${esc(i.name)}</b><div class="p">${LKR(i.price)}</div></div>${addBtn(i)}</div>`}).join('')}</div>`:''}`}).join('')}`}`},
+bag(){const r=bagRest();if(!r)return CR.home();const lines=Object.entries(bag.items).map(([id,q])=>({...findItem(id),q}));const fee=r.pickupFee||0;
+  return `<div class="hdr"><button class="back" aria-label="Back" onclick="back()">‹</button><div><div class="h2">Your bag</div><div class="sub">${esc(r.name)} · pickup in ~${r.prepMinutes} min</div></div></div>
+  <div class="dl bagl" style="margin-top:18px;border-top:2.5px solid #111;border-radius:14px">${lines.map(i=>`<div class="dish"><img src="${esc(i.image)}" alt=""><div class="t"><b>${esc(i.name)}</b><div class="p">${LKR(i.price*i.q)}</div></div><div class="qty"><button aria-label="Less" onclick="qty('${i.id}',-1)">−</button><b>${i.q}</b><button aria-label="More" onclick="qty('${i.id}',1)">+</button></div></div>`).join('')}</div>
+  <div class="sum"><div><span>Food</span><span>${LKR(bagTotal())}</span></div>${fee?`<div><span>Pickup fee</span><span>${LKR(fee)}</span></div>`:''}<div class="tot"><span>Total</span><span>${LKR(bagTotal()+fee)}</span></div></div>
+  ${r.accepting?'':`<div class="note" style="font-weight:700">${esc(r.name)} is closed right now. In the real app you'd pick a time for later.</div>`}
+  <div style="display:flex;margin-top:16px"><button class="big" style="background:#ff6b3d" onclick="place()">Place pickup order</button></div>`},
+done(s){const r=R.find(x=>x.id===s.rid);return `<div class="done"><div class="h2">Order in!</div><div class="sub" style="font-size:14px">Show this code at ${esc(r.name)}</div><div class="code">${s.code}</div>
+  <div class="sub" style="margin-top:18px;font-size:14px">Ready in about ${s.prep} minutes</div><div class="note">Mockup only. No order was sent.</div>
+  <div style="display:flex;margin-top:26px"><button class="big" style="background:#fff" onclick="home()">Back home</button></div></div>`}
+};
+
+/* ---------- Design 6: Restaurant board ---------- */
+function anSize(name,max,w){const L=Math.max(4,...String(name).split(/\s+/).map(x=>x.length));return Math.min(max,Math.round(w/(L*0.5)))}
+const BD={
+home(){const sorted=[...R].sort((a,b)=>canOrder(b)-canOrder(a)||((b.menu||[]).length>0)-((a.menu||[]).length>0));
+  return `<div class="row"><div class="wm">punchbook<i>.</i></div><button class="back" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f6f1e7" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></div>
+  <div class="rule"><span>NEGOMBO</span><span>${R.length} PLACES · PICKUP</span></div>
+  ${sorted.map(r=>{const[st,t]=statusOf(r);const sig=signature(r);const dim=!(r.menu||[]).length;
+    return `<button class="ent ${dim?'dim':''}" onclick="go({v:'rest',id:'${r.id}'})"><div class="nm"><span style="font-size:${anSize(r.name,58,300)}px">${esc(r.name)}</span><em class="${st}">${t.toUpperCase()}</em></div>
+    ${sig.length?`<div class="kf">Known for <b>${sig.slice(0,3).map(i=>esc(i.name)).join(' · ')}</b></div><div class="th">${sig.slice(0,4).map(i=>`<img src="${esc(i.image)}" alt="">`).join('')}</div>`:`<div class="kf">${esc(r.cuisine)}</div>`}</button>`}).join('')}`},
+rest(s){const r=R.find(x=>x.id===s.id);const[st,t]=statusOf(r);const sig=signature(r).slice(0,6);const m=r.menu||[];const sigIds=new Set(sig.map(i=>i.id));
+  const cats={};m.filter(i=>!sigIds.has(i.id)).forEach(i=>(cats[i.category]=cats[i.category]||[]).push(i));
+  return `<div class="rhero"><img src="${esc(r.cover)}" alt=""><button class="back" aria-label="Back" onclick="back()">‹</button><h1 style="font-size:${anSize(r.name,84,340)}px">${esc(r.name)}</h1></div>
+  <div class="meta">${esc(r.area)} · ${esc(r.cuisine)}<br><b style="color:#ffd27a">${t}</b>${canOrder(r)?' · ready in ~'+r.prepMinutes+' min':''}</div>
+  ${!m.length?`<div class="soonbox">${esc(r.name)} is joining Punchbook soon. Their menu goes up here once they're live.</div>`:`
+  ${sig.length?`<div class="sh"><span>WHAT PEOPLE COME HERE FOR</span><span>${sig.length}</span></div><div class="kfl">${sig.map((i0,n)=>{const i={...i0,r};return `<div class="kfi"><img src="${esc(i.image)}" alt=""><div class="t"><span class="n">No. ${n+1}</span><b>${esc(i.name)}</b><div class="p">${LKR(i.price)}</div></div>${addBtn(i)}</div>`}).join('')}</div>`:''}
+  <div class="sh" style="margin-top:28px"><span>EVERYTHING ELSE</span><span>${m.length-sig.length}</span></div>
+  ${Object.entries(cats).map(([c,items],ci)=>{const k=r.id+'|'+ci;return `<button class="grpb" onclick="toggleGrp('${k}')"><span>${esc(c)}</span><small>${items.length} ${open[k]?'−':'+'}</small></button>${open[k]?`<div class="ml">${items.map(i0=>{const i={...i0,r};return `<div class="mi"><div class="t">${esc(i.name)}</div><span class="p">${LKR(i.price)}</span>${addBtn(i)}</div>`}).join('')}</div>`:''}`}).join('')}`}`},
+bag(){const r=bagRest();if(!r)return BD.home();const lines=Object.entries(bag.items).map(([id,q])=>({...findItem(id),q}));const fee=r.pickupFee||0;
+  return `<div class="row"><button class="back" aria-label="Back" onclick="back()">‹</button><span style="font-size:12px;font-weight:800;letter-spacing:.14em">YOUR BAG</span><span style="width:44px"></span></div>
+  <div class="an" style="font-size:${anSize(r.name,64,340)}px;line-height:.95;color:#ffd27a;margin-top:18px">${esc(r.name)}</div><div class="meta">Pickup · ready in ~${r.prepMinutes} min</div>
+  <div style="margin-top:14px">${lines.map(i=>`<div class="mi"><div class="t">${esc(i.name)}<div class="p">${LKR(i.price*i.q)}</div></div><div class="qty"><button aria-label="Less" onclick="qty('${i.id}',-1)">−</button><b style="min-width:16px;text-align:center">${i.q}</b><button aria-label="More" onclick="qty('${i.id}',1)">+</button></div></div>`).join('')}</div>
+  <div class="sum"><div><span>Food</span><span>${LKR(bagTotal())}</span></div>${fee?`<div><span>Pickup fee</span><span>${LKR(fee)}</span></div>`:''}<div class="tot"><span>Total</span><span>${LKR(bagTotal()+fee)}</span></div></div>
+  ${r.accepting?'':`<div class="note">${esc(r.name)} is closed right now. In the real app you'd pick a time for later.</div>`}
+  <button class="big" onclick="place()">Place pickup order</button>`},
+done(s){const r=R.find(x=>x.id===s.rid);return `<div class="done"><div style="font-size:12px;font-weight:800;letter-spacing:.16em">YOUR PICKUP CODE</div><div class="code">${s.code}</div>
+  <div class="an" style="font-size:30px;margin-top:18px">${esc(r.name)}</div><div class="meta">Ready in about ${s.prep} minutes. Show this code at the counter.</div><div class="note">Mockup only. No order was sent.</div>
+  <button class="big" style="margin-top:30px" onclick="home()">Back to the board</button></div>`}
+};
+
+function render(scrollTop){const ph=document.getElementById('phone');const old=ph.querySelector('.scr');const y=old&&!scrollTop?old.scrollTop:0;
+  const s=stack[stack.length-1];const D=design==='cr'?CR:BD;
+  ph.innerHTML=`<div class="scr">${(D[s.v]||D.home)(s)}</div>${bagBar()}<div class="toast" id="toast"></div>`;
+  ph.querySelector('.scr').scrollTop=y}
+
+(async()=>{try{
+  const list=(await (await fetch('/api/pickup/restaurants')).json()).restaurants;
+  R=await Promise.all(list.map(async r=>{try{const d=(await (await fetch('/api/pickup/restaurants/'+encodeURIComponent(r.id))).json()).restaurant;return{...r,...d}}catch{return{...r,menu:[]}}}));
+  render(true)}catch(e){document.getElementById('phone').innerHTML='<div class="load">Couldn\'t load menus. Refresh to try again.</div>'}})();
+</script>
+</body></html>
