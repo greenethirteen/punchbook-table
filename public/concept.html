@@ -621,6 +621,7 @@ h1 .serif{font-size:1.1em}
   const cartCount = () => Object.values(store.cart.lines).reduce((a, b) => a + b, 0);
   const item = id => (menus[store.cart.rest] || []).find(i => i.id === id);
   const cartTotal = () => Object.entries(store.cart.lines).reduce((s, [id, q]) => s + (item(id)?.price || 0) * q, 0);
+  const FEE = 30;
   function setQty(id, q) {
     if (store.cart.rest && store.cart.rest !== cur.id && cartCount()) { store.cart = {rest: null, lines: {}}; toast('Started a new bag'); }
     store.cart.rest = cur.id;
@@ -660,8 +661,8 @@ h1 .serif{font-size:1.1em}
     $('#slots').innerHTML = opts.map(o => `<button type="button" class="${o[0] === slot ? 'on' : ''}" data-s="${o[0]}">${o[0]}<small>${o[1]}</small></button>`).join('');
     $('#f-name').value = store.me.name || ''; $('#f-phone').value = store.me.phone || '';
     const tot = cartTotal();
-    $('#b-sum').innerHTML = `<div><span>Subtotal</span><span>${money(tot)}</span></div><div class="z"><span>App markup</span><span>LKR 0</span></div><div class="z"><span>Service charge</span><span>None for pickup</span></div><div class="tot"><span>Total</span><span>${money(tot)}</span></div>`;
-    $('#b-pay').textContent = 'Pay ' + money(tot); $('#b-err').textContent = '';
+    $('#b-sum').innerHTML = `<div><span>Subtotal</span><span>${money(tot)}</span></div><div class="z"><span>App markup</span><span>LKR 0</span></div><div><span>Service fee</span><span>${money(FEE)}</span></div><div class="tot"><span>Total</span><span>${money(tot + FEE)}</span></div>`;
+    $('#b-pay').textContent = 'Pay ' + money(tot + FEE); $('#b-err').textContent = '';
   }
   $('#b-lines').addEventListener('click', e => { const b = e.target.closest('[data-bq]'); if (!b) return; cur = R.find(x => x.id === store.cart.rest); setQty(b.dataset.bq, (store.cart.lines[b.dataset.bq] || 0) + Number(b.dataset.d)); cartCount() ? renderBag() : close(); });
   $('#slots').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; slot = b.dataset.s; $$('#slots button').forEach(x => x.classList.toggle('on', x === b)); });
@@ -670,14 +671,14 @@ h1 .serif{font-size:1.1em}
     if (!name) { $('#b-err').textContent = 'Add your name so the restaurant can call it out.'; return $('#f-name').focus(); }
     if (phone.replace(/\D/g, '').length < 9) { $('#b-err').textContent = 'Add a mobile number.'; return $('#f-phone').focus(); }
     store.me = {name, phone}; save();
-    $('#p-go').innerHTML = 'Pay ' + money(cartTotal()); open('s-pay');
+    $('#p-go').innerHTML = 'Pay ' + money(cartTotal() + FEE); open('s-pay');
   });
   $('#p-go').addEventListener('click', () => {
     const b = $('#p-go'); b.innerHTML = '<span class="spin"></span>'; b.disabled = true;
     setTimeout(() => {
       b.disabled = false;
       const r = R.find(x => x.id === store.cart.rest);
-      const o = {id: 'PB-' + Math.random().toString(36).slice(2, 7).toUpperCase(), rest: r.id, name: r.name, img: cover(r), total: cartTotal(), items: cartCount(), slot, at: Date.now(), prep: r.prepMinutes};
+      const o = {id: 'PB-' + Math.random().toString(36).slice(2, 7).toUpperCase(), rest: r.id, name: r.name, img: cover(r), total: cartTotal() + FEE, items: cartCount(), slot, at: Date.now(), prep: r.prepMinutes};
       store.orders.unshift(o); store.cart = {rest: null, lines: {}}; save(); close(); showTrack(o);
     }, 1400);
   });

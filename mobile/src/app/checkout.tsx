@@ -5,7 +5,7 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PaymentSheet } from '@/components/PaymentSheet';
 import { Button, Notice, Stepper } from '@/components/ui';
-import { DELIVERY_ENABLED, DELIVERY_FEE, payByCard, placeOrder, verifyPayment, type PaymentMethod, type PickupOrder } from '@/lib/api';
+import { DELIVERY_ENABLED, DELIVERY_FEE, PICKUP_FEE, payByCard, placeOrder, verifyPayment, type PaymentMethod, type PickupOrder } from '@/lib/api';
 
 const PAYMENT_RETURN = 'punchbook://paid';
 import { clock, money } from '@/lib/format';
@@ -65,7 +65,8 @@ export default function Checkout() {
     );
 
   const delivery = fulfilment === 'delivery';
-  const total = cart.total + (delivery ? DELIVERY_FEE : 0);
+  const serviceFee = delivery ? 0 : restaurant.pickupFee ?? PICKUP_FEE;
+  const total = cart.total + (delivery ? DELIVERY_FEE : 0) + serviceFee;
 
   const chooseDelivery = () => {
     setFulfilment('delivery');
@@ -189,7 +190,7 @@ export default function Checkout() {
 
         <Text style={styles.label}>Pickup or delivery</Text>
         <View style={{ gap: 8 }}>
-          <Choice wide selected={!delivery} onPress={() => setFulfilment('pickup')} title="Pickup" sub={`Collect from ${restaurant.area} · Free`} />
+          <Choice wide selected={!delivery} onPress={() => setFulfilment('pickup')} title="Pickup" sub={`Collect from ${restaurant.area}`} />
           <Choice
             wide
             selected={delivery}
@@ -220,7 +221,7 @@ export default function Checkout() {
 
         <View style={[styles.card, { marginTop: 22 }]}>
           <Row label="Subtotal" value={money(cart.total)} />
-          {delivery ? <Row label="Delivery" value={money(DELIVERY_FEE)} /> : <Row label="Service charge" value="None for pickup" />}
+          {delivery ? <Row label="Delivery" value={money(DELIVERY_FEE)} /> : <Row label="Service fee" value={money(serviceFee)} />}
           <View style={styles.divider} />
           <Row label="Total" value={money(total)} strong />
         </View>

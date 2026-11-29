@@ -57,10 +57,12 @@ app.post('/api/orders',(req,res)=>{const{table='12',items=[],customer={},payment
 // Image paths starting with "/" stay relative; the app resolves them against its API base.
 // Only these restaurants take orders in the app for now; the rest show as "Coming soon". PICKUP_LIVE=amra,kade overrides.
 const PICKUP_LIVE=(process.env.PICKUP_LIVE||'amra').split(',').map(x=>x.trim()).filter(Boolean),pickupLive=id=>PICKUP_LIVE.includes(id);
-function pickupRestaurant(r,withMenu){const{menu,...info}=r,live=pickupLive(r.id);return{...info,accepting:live&&kitchen.accepting(r.id),...(live?{}:{comingSoon:true}),deliveryRadiusKm:DELIVERY_RADIUS_KM,itemCount:menu.length,...(withMenu?{menu:kitchen.withAvailability(r)}:{})}}
-app.get('/api/pickup/restaurants',(_req,res)=>res.json({restaurants:restaurants.filter(r=>!r.sandbox).sort((a,b)=>pickupLive(b.id)-pickupLive(a.id)).map(r=>pickupRestaurant(r,false))}));
+function pickupRestaurant(r,withMenu){const{menu,...info}=r,live=pickupLive(r.id);return{...info,accepting:live&&kitchen.accepting(r.id),...(live?{}:{comingSoon:true}),deliveryRadiusKm:DELIVERY_RADIUS_KM,pickupFee:PICKUP_FEE,itemCount:menu.length,...(withMenu?{menu:kitchen.withAvailability(r)}:{})}}
+app.get('/api/pickup/restaurants',(_req,res)=>res.json({restaurants:restaurants.filter(r=>!r.sandbox&&r.listed!==false).sort((a,b)=>pickupLive(b.id)-pickupLive(a.id)).map(r=>pickupRestaurant(r,false))}));
 app.get('/api/pickup/restaurants/:id',(req,res)=>{const r=restaurants.find(x=>x.id===req.params.id);if(!r)return res.status(404).json({error:'Restaurant not found.'});res.json({restaurant:pickupRestaurant(r,true)})});
-const DELIVERY_FEE=250,DELIVERY_RADIUS_KM=Number(process.env.DELIVERY_RADIUS_KM)||10;
+// App pickup orders carry a flat Punchbook service fee (table orders don't). Punchbook keeps it: it is
+// stored as appFee, separate from `service` (a restaurant's own service charge, which is paid out).
+const PICKUP_FEE=Number(process.env.PICKUP_FEE??30),DELIVERY_FEE=250,DELIVERY_RADIUS_KM=Number(process.env.DELIVERY_RADIUS_KM)||10;
 // Straight-line distance; roads add roughly a third, which the arrival estimate allows for.
 function distanceKm(a,b){const rad=x=>x*Math.PI/180,dLat=rad(b.lat-a.lat),dLng=rad(b.lng-a.lng),h=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLng/2)**2;return 12742*Math.asin(Math.sqrt(h))}
 const rideMinutes=km=>Math.ceil((10+km*1.35*3)/5)*5;
@@ -79,14 +81,14 @@ app.post('/api/pickup/orders',(req,res)=>{
   if(!name)return res.status(400).json({error:'Enter your name so the restaurant can call it out.'});
   if(phone.replace(/\D/g,'').length<9)return res.status(400).json({error:'Enter a valid mobile number.'});
   const a=b.customer?.address,lat=Number(a?.lat),lng=Number(a?.lng),address=a&&Math.abs(lat)<=90&&Math.abs(lng)<=180&&(lat||lng)?{line:cleanText(a.line,200),details:cleanText(a.details,160),lat,lng}:undefined;
-  const delivery=b.fulfilment==='delivery',deliveryFee=delivery?DELIVERY_FEE:0;
+  const delivery=b.fulfilment==='delivery',deliveryFee=delivery?DELIVERY_FEE:0,appFee=delivery?0:PICKUP_FEE;
   if(delivery&&!address)return res.status(400).json({error:'Add your delivery address.'});
   const km=delivery?distanceKm(r,address):0;
   if(delivery&&km>DELIVERY_RADIUS_KM)return res.status(400).json({error:`${r.name} delivers up to ${DELIVERY_RADIUS_KM} km away, and this address is about ${Math.round(km)} km. Choose pickup or another restaurant.`});
   const earliest=Date.now()+r.prepMinutes*60000,requested=b.pickupAt==='asap'?NaN:Date.parse(b.pickupAt);
   if(!Number.isNaN(requested)&&requested>Date.now()+24*3600000)return res.status(400).json({error:'Pickup must be within the next 24 hours.'});
   const pickupAt=new Date(Number.isNaN(requested)?earliest:Math.max(requested,earliest)).toISOString(),subtotal=items.reduce((s,i)=>s+i.price*i.qty,0);
-  const order={id:orderId(),orderType:'pickup',fulfilment:delivery?'delivery':'pickup',deliveryFee,...(delivery?{distanceKm:Math.round(km*10)/10,deliverBy:new Date(Date.parse(pickupAt)+rideMinutes(km)*60000).toISOString()}:{}),restaurantId:r.id,restaurantName:r.name,restaurantArea:r.area,...(r.sandbox?{sandbox:true}:{}),table:null,items,subtotal,service:0,total:subtotal+deliveryFee,customer:{name,phone,...(delivery?{address}:{})},note:cleanText(b.note,240),pickupAt,asap:b.pickupAt==='asap',paymentMethod:b.paymentMethod==='justpay'?'justpay':'card',paymentStatus:'pending',orderStatus:'new',createdAt:new Date().toISOString()};
+  const order={id:orderId(),orderType:'pickup',fulfilment:delivery?'delivery':'pickup',deliveryFee,...(delivery?{distanceKm:Math.round(km*10)/10,deliverBy:new Date(Date.parse(pickupAt)+rideMinutes(km)*60000).toISOString()}:{}),restaurantId:r.id,restaurantName:r.name,restaurantArea:r.area,...(r.sandbox?{sandbox:true}:{}),table:null,items,subtotal,service:0,appFee,total:subtotal+deliveryFee+appFee,customer:{name,phone,...(delivery?{address}:{})},note:cleanText(b.note,240),pickupAt,asap:b.pickupAt==='asap',paymentMethod:b.paymentMethod==='justpay'?'justpay':'card',paymentStatus:'pending',orderStatus:'new',createdAt:new Date().toISOString()};
   orders.push(order);res.status(201).json(order);
 });
 // The guest's live tracker (/track/:id): only what the guest needs, never their details or the payment record.

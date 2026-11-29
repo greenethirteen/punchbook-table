@@ -140,6 +140,12 @@ export default function OrderScreen() {
             <Text style={styles.rowText}>{money(order.deliveryFee)}</Text>
           </View>
         )}
+        {!!order.appFee && (
+          <View style={styles.row}>
+            <Text style={styles.rowText}>Service fee</Text>
+            <Text style={styles.rowText}>{money(order.appFee)}</Text>
+          </View>
+        )}
         {!!order.note && <Text style={styles.note}>“{order.note}”</Text>}
         <View style={styles.divider} />
         <View style={styles.row}>

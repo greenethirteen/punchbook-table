@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 import { DELIVERY_ENABLED, type Fulfilment, type MenuItem, type Restaurant } from '@/lib/api';
 
-type CartRestaurant = Pick<Restaurant, 'id' | 'name' | 'area' | 'prepMinutes'>;
+type CartRestaurant = Pick<Restaurant, 'id' | 'name' | 'area' | 'prepMinutes' | 'pickupFee'>;
 type Line = { item: MenuItem; qty: number };
 
 type Cart = {

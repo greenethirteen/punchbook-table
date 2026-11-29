@@ -170,7 +170,7 @@ function orderCard(o){
   const done=!step&&!cancelled?`<div class="done">✓ ${kind(o)==='table'?'Served':isDelivery(o)?(o.orderStatus==='collected'?'Delivered':'With the rider'):'Collected'}</div>`:'';
   return`<article class="order${late?' late':''}${cancelled?' cancelled':''}"><div class="order-top"><b>${esc(title(o))}</b><time datetime="${esc(o.createdAt)}">${ago(o.paidAt||o.createdAt)}</time></div>
     <div class="where">${esc(o.restaurantName||restName(o.restaurantId))} · ${esc(o.id)}</div><div class="tags">${tags.join('')}</div>
-    <ul>${o.items.map(i=>`<li><span>${esc(i.qty)} × ${esc(i.name)}</span><span>${money(i.price*i.qty)}</span></li>`).join('')}${o.deliveryFee?`<li><span>Delivery</span><span>${money(o.deliveryFee)}</span></li>`:''}</ul>
+    <ul>${o.items.map(i=>`<li><span>${esc(i.qty)} × ${esc(i.name)}</span><span>${money(i.price*i.qty)}</span></li>`).join('')}${o.appFee?`<li><span>Punchbook service fee</span><span>${money(o.appFee)}</span></li>`:''}${o.deliveryFee?`<li><span>Delivery</span><span>${money(o.deliveryFee)}</span></li>`:''}</ul>
     <div class="total"><span>Total</span><span>${money(o.total)}</span></div>${extra}${done}${main||cancel||posRetry?`<div class="acts">${main}${posRetry}${cancel}</div>`:''}</article>`;
 }
 
@@ -220,7 +220,7 @@ const monthOf=d=>d.slice(0,7);
 const monthName=m=>new Date(m+'-15T12:00:00').toLocaleDateString([],{month:'long',year:'numeric'});
 const lastDay=m=>{const [y,mo]=m.split('-').map(Number);return new Date(Date.UTC(y,mo,0)).toISOString().slice(0,10)};
 let paySub='calendar',payRest='all',payMonth=null,payDay=null;
-const keep=r=>(r.commission||0)+(r.deliveryFees||0)-(r.cardFees||0)-(r.courierCosts||0);
+const keep=r=>(r.commission||0)+(r.deliveryFees||0)+(r.appFees||0)-(r.cardFees||0)-(r.courierCosts||0);
 const pickRows=rows=>rows.filter(r=>payRest==='all'||r.restaurantId===payRest);
 // A day's status for the calendar: paid, overdue, due (today is T+2), upcoming, open (today) or none.
 function dayStatus(date,rows){
@@ -324,14 +324,14 @@ function renderSend(){
 function renderReports(){
   if(!D.range){$('flow').innerHTML='<div class="empty">Loading…</div>';return}
   const rows=monthDays().flatMap(d=>d.rows),s=k=>rows.reduce((n,r)=>n+(r[k]||0),0);
-  const collected=s('food')+s('service')+s('deliveryFees'),toRest=s('owed'),paid=rows.filter(r=>r.payout).reduce((n,r)=>n+r.owed,0);
+  const collected=s('food')+s('service')+s('deliveryFees')+s('appFees'),toRest=s('owed'),paid=rows.filter(r=>r.payout).reduce((n,r)=>n+r.owed,0);
   const kept=rows.reduce((n,r)=>n+keep(r),0);
   const line=(l,v,c='',sub='')=>`<div class="flow-row ${c}"><span>${l}${sub?`<small>${sub}</small>`:''}</span><b>${v}</b></div>`;
   $('flow').innerHTML=rows.length?line('Collected from customers',money(collected),'in',`${s('orders')} paid orders`)
     +line('Owed to restaurants','− '+money(toRest),'out',`${money(paid)} paid · ${money(toRest-paid)} still to send`)
     +line('Payment provider fees','− '+money(s('cardFees')),'out','what Payments.lk actually charged')
     +line('Rider / PickMe costs','− '+money(s('courierCosts')),'out')
-    +line('Punchbook keeps',money(kept),'total',`card fee ${money(s('commission'))} + delivery fees ${money(s('deliveryFees'))}`)
+    +line('Punchbook keeps',money(kept),'total',`card fee ${money(s('commission'))} + delivery fees ${money(s('deliveryFees'))} + service fees ${money(s('appFees'))}`)
     :'<div class="empty">No paid orders this month.</div>';
   const by={};for(const r of rows){const x=by[r.restaurantId]||={id:r.restaurantId,name:r.name,orders:0,sales:0,commission:0,owed:0,paid:0};x.orders+=r.orders;x.sales+=r.food+r.service;x.commission+=r.commission;x.owed+=r.owed;if(r.payout)x.paid+=r.owed}
   const list=Object.values(by).sort((a,b)=>b.sales-a.sales);

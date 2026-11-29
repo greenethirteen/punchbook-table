@@ -154,7 +154,7 @@ function orderCard(o){
   const done=!step&&!cancelled?`<div class="done">✓ ${kind(o)==='table'?'Served':isDelivery(o)?(o.orderStatus==='collected'?'Delivered':'With the rider'):'Collected'}</div>`:'';
   return`<article class="order${late?' late':''}${cancelled?' cancelled':''}"><div class="order-top"><b>${esc(title(o))}</b><time datetime="${esc(o.createdAt)}">${ago(o.paidAt||o.createdAt)}</time></div>
     <div class="where">${esc(o.id)}</div><div class="tags">${tags.join('')}</div>
-    <ul>${o.items.map(i=>`<li><span>${esc(i.qty)} × ${esc(i.name)}</span><span>${money(i.price*i.qty)}</span></li>`).join('')}${o.deliveryFee?`<li><span>Delivery</span><span>${money(o.deliveryFee)}</span></li>`:''}</ul>
+    <ul>${o.items.map(i=>`<li><span>${esc(i.qty)} × ${esc(i.name)}</span><span>${money(i.price*i.qty)}</span></li>`).join('')}${o.appFee?`<li class="fee"><span>Punchbook fee (not yours)</span><span>${money(o.appFee)}</span></li>`:''}${o.deliveryFee?`<li><span>Delivery</span><span>${money(o.deliveryFee)}</span></li>`:''}</ul>
     <div class="total"><span>Total</span><span>${money(o.total)}</span></div>${extra}${done}${main||cancel||posRetry?`<div class="acts">${main}${posRetry}${cancel}</div>`:''}</article>`;
 }
 

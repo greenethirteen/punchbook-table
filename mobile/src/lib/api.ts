@@ -16,6 +16,8 @@ export type Restaurant = {
   accent: string;
   cover: string;
   itemCount: number;
+  /** Punchbook service fee for a pickup order from this restaurant, in LKR. */
+  pickupFee?: number;
   /** False while the restaurant has paused new orders. Missing on older servers. */
   accepting?: boolean;
   /** True for restaurants that aren't on Punchbook yet; shown greyed out. */
@@ -33,6 +35,9 @@ export const DELIVERY_ENABLED = false;
 /** Flat delivery charge in LKR. The server applies the same amount. */
 export const DELIVERY_FEE = 250;
 
+/** Punchbook's flat service fee on app pickup orders (the server's figure wins: Restaurant.pickupFee). */
+export const PICKUP_FEE = 30;
+
 export type CustomerAddress = { line: string; details: string; lat: number; lng: number };
 
 export type PickupOrder = {
@@ -45,6 +50,8 @@ export type PickupOrder = {
   /** Missing on orders placed before delivery existed, which were all pickup. */
   fulfilment?: Fulfilment;
   deliveryFee?: number;
+  /** Punchbook's service fee on app pickup orders. */
+  appFee?: number;
   customer: { name: string; phone: string; address?: CustomerAddress };
   note: string;
   pickupAt: string;

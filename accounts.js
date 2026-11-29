@@ -50,11 +50,12 @@ export async function createAccounts({orders, restaurants, dataDir, staff, push,
     for (const o of orders) {
       if (o.paymentStatus !== 'paid' || o.orderStatus === 'cancelled' || dayOf(o.paidAt || o.createdAt) !== date) continue;
       if (sandbox ? !sandboxIds.has(o.restaurantId) : (o.testPayment !== false || sandboxIds.has(o.restaurantId))) continue;
-      const r = rows[o.restaurantId] ||= {restaurantId: o.restaurantId, name: o.restaurantName || restaurants.find(x => x.id === o.restaurantId)?.name || o.restaurantId, orders: 0, food: 0, service: 0, deliveryFees: 0, cardFees: 0, courierCosts: 0, delivery: 0, pickup: 0, table: 0};
+      const r = rows[o.restaurantId] ||= {restaurantId: o.restaurantId, name: o.restaurantName || restaurants.find(x => x.id === o.restaurantId)?.name || o.restaurantId, orders: 0, food: 0, service: 0, deliveryFees: 0, appFees: 0, cardFees: 0, courierCosts: 0, delivery: 0, pickup: 0, table: 0};
       r.orders++;
       r.food += Number(o.subtotal) || 0;
       r.service += Number(o.service) || 0;
       r.deliveryFees += Number(o.deliveryFee) || 0;
+      r.appFees += Number(o.appFee) || 0;
       r.cardFees += (Number(o.payment?.feeCents) || 0) / 100;
       r.courierCosts += Number(o.dispatch?.courierCost) || 0;
       r[o.orderType === 'pickup' ? (o.fulfilment === 'delivery' ? 'delivery' : 'pickup') : 'table']++;

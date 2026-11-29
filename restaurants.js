@@ -326,11 +326,18 @@ export const sunriseMenu = [
 // lat/lng are the centre of each area, not the shop itself. Replace them with each restaurant's exact
 // pin (Google Maps → long-press → copy the numbers): they set the delivery radius and the riders' map.
 export const restaurants = [
-  {id:'peppermint',name:'Peppermint Café',area:'Colombo 03',cuisine:'Café · Pasta · Burgers',lat:6.9103,lng:79.8513,prepMinutes:15,accent:'#244633',cover:'/images/menu/m1.jpg',menu:peppermintMenu},
+  {id:'peppermint',name:'Peppermint Café',area:'Colombo 03',cuisine:'Café · Pasta · Burgers',lat:6.9103,lng:79.8513,prepMinutes:15,accent:'#244633',cover:'/images/menu/m1.jpg',menu:peppermintMenu,listed:false},
   {id:'amra',name:'Amra Leaf',area:'Negombo · Chilaw Road',cuisine:'Sri Lankan · Kottu · Seafood',lat:7.216,lng:79.84,prepMinutes:20,accent:'#2f5d3a',cover:amraMenu.find(i=>i.id==='a2').image,menu:amraMenu},
   {id:'glounge',name:'G Lounge',area:'Negombo',cuisine:'Waffles · Bubble tea · Coffee',lat:7.2083,lng:79.8358,prepMinutes:10,accent:'#3b2a4d',cover:gloungeMenu[10].image,menu:gloungeMenu},
-  {id:'kade',name:'Kade Hoppers',area:'Wellawatte',cuisine:'Hoppers · Kottu · Street food',lat:6.8747,lng:79.8605,prepMinutes:15,accent:'#9a3b12',cover:'/images/pickup/k1.jpg',menu:kadeMenu},
-  {id:'sunrise',name:'Sunrise Bakehouse',area:'Nugegoda',cuisine:'Bakery · Coffee',lat:6.8728,lng:79.889,prepMinutes:10,accent:'#8a5a14',cover:'/images/pickup/s2.jpg',menu:sunriseMenu},
+  {id:'kade',name:'Kade Hoppers',area:'Wellawatte',cuisine:'Hoppers · Kottu · Street food',lat:6.8747,lng:79.8605,prepMinutes:15,accent:'#9a3b12',cover:'/images/pickup/k1.jpg',menu:kadeMenu,listed:false},
+  {id:'sunrise',name:'Sunrise Bakehouse',area:'Nugegoda',cuisine:'Bakery · Coffee',lat:6.8728,lng:79.889,prepMinutes:10,accent:'#8a5a14',cover:'/images/pickup/s2.jpg',menu:sunriseMenu,listed:false},
+  // Negombo restaurants shown as "Coming soon" in the app (no menu yet). Covers are Punchbook's own
+  // food photos, not the restaurants'. Remove any that haven't agreed to be listed.
+  {id:'sameeha',name:'Sameeha Family Restaurant',area:'Negombo',cuisine:'Kottu · Shawarma · Subs',lat:7.209,lng:79.842,prepMinutes:15,accent:'#7a2e1a',cover:'/images/pickup/k4.jpg',menu:[]},
+  {id:'lords',name:'Lords Restaurant',area:'Negombo · Porutota Road',cuisine:'International · Sri Lankan',lat:7.226,lng:79.838,prepMinutes:20,accent:'#24324a',cover:'/images/menu/m3.jpg',menu:[]},
+  {id:'ammehula',name:'Ammehula',area:'Negombo',cuisine:'Sri Lankan · Rice · Kottu',lat:7.212,lng:79.840,prepMinutes:15,accent:'#5a3d12',cover:'/images/menu/m2.jpg',menu:[]},
+  {id:'greekgrill',name:'Greek Grill',area:'Negombo',cuisine:'Greek · Gyros · Souvlaki',lat:7.222,lng:79.837,prepMinutes:15,accent:'#1f4a7a',cover:'/images/menu/m4.jpg',menu:[]},
+  {id:'boho',name:'BOHO',area:'Negombo',cuisine:'Café · Food',lat:7.220,lng:79.838,prepMinutes:15,accent:'#6b4a2e',cover:'/images/menu/m6.jpg',menu:[]},
   // A sandbox copy of Amra Leaf for showing restaurants how Punchbook works (menu at /amraleaf-demo, login
   // "amra-demo"). Payments are test payments on a Punchbook test card page: no real money, nothing sent
   // to Amra's SambaPOS, and it is left out of HQ's payouts and the public pickup list.
