@@ -120,7 +120,7 @@ function renderOverview(){
   for(const o of D.orders.filter(isLate))items.push(['bad',`${esc(title(o))} at ${esc(o.restaurantName||restName(o.restaurantId))} has waited ${minsAgo(o.paidAt||o.createdAt)} min`,'orders','See order']);
   for(const o of D.orders.filter(o=>o.pos?.status==='error'&&o.orderStatus!=='cancelled'))items.push(['bad',`${esc(title(o))} didn’t reach ${esc(restName(o.restaurantId))}’s till`,'orders','See order']);
   for(const [id,b] of Object.entries(D.bridges))if(!b.online)items.push(['bad',`${esc(restName(id))}’s SambaPOS is offline, so new orders won’t print at the till`,'restaurants','Check']);
-  for(const k of D.kitchens)if(!k.accepting)items.push(['',`${esc(k.name)} has paused orders`,'restaurants','Resume']);
+  for(const k of D.kitchens)if(!k.accepting)items.push(['',`${esc(k.name)} is closed`,'restaurants','Open']);
   const noBank=due.filter(r=>!r.bank);
   const overdue=due.filter(r=>r.overdue);
   if(overdue.length)items.push(['bad',`${plural(overdue.length,'payout')} overdue (past T+2): ${overdue.map(r=>esc(r.name)).join(', ')}`,'payouts','Pay now']);
@@ -131,7 +131,7 @@ function renderOverview(){
     :'<li class="ok"><span>All good. Nothing needs you right now.</span></li>';
 
   $('today-rows').innerHTML=D.kitchens.length?D.kitchens.map(k=>{const r=todayRow(k.id);
-    return`<tr><td><b>${esc(k.name)}</b><small>${esc(k.area||'')}</small></td><td>${k.accepting?'<span class="pill good">Open</span>':'<span class="pill warn">Paused</span>'}</td><td class="num">${r?.orders||0}</td><td class="num">${money(r?.food)}</td></tr>`}).join('')
+    return`<tr><td><b>${esc(k.name)}</b><small>${esc(k.area||'')}</small></td><td>${k.accepting?'<span class="pill good">Open</span>':'<span class="pill warn">Closed</span>'}</td><td class="num">${r?.orders||0}</td><td class="num">${money(r?.food)}</td></tr>`}).join('')
     :'<tr><td colspan="4" class="empty">No restaurants yet.</td></tr>';
 }
 
@@ -183,9 +183,9 @@ function renderRestaurants(){
     const bank=b?`${esc(b.bankName)}${b.branch?' · '+esc(b.branch):''} · ••••${esc(String(b.accountNumber).slice(-4))}<small>${esc(b.accountName)} · <button type="button" class="linkbtn" data-bank="${esc(k.id)}">change</button></small>`
       :`<span class="pill warn">Not added</span><small><button type="button" class="linkbtn" data-bank="${esc(k.id)}">Add bank details</button></small>`;
     return`<article class="rcard" style="--accent:${['#2f6fb5','#d9822b','#7a4fb0','#138a8a','#c2477a','#2e8b57'][i%6]}"><header><div><h3>${esc(k.name)}</h3><small>${esc(k.area||'')}</small></div>
-      <button type="button" class="btn small ${k.accepting?'':'primary'}" data-pause="${esc(k.id)}" data-paused="${k.accepting}">${k.accepting?'Pause orders':'Resume orders'}</button></header>
+      <button type="button" class="btn small ${k.accepting?'':'primary'}" data-pause="${esc(k.id)}" data-paused="${k.accepting}">${k.accepting?'Close':'Open'}</button></header>
       <div class="facts"><div><span>Orders today</span><b>${r?.orders||0}</b></div><div><span>Sales today</span><b>${money(r?.food)}</b></div></div>
-      <div class="line"><span>Taking orders</span><span class="val">${k.accepting?'<span class="pill good">Yes</span>':'<span class="pill warn">Paused</span>'}</span></div>
+      <div class="line"><span>Open for orders</span><span class="val">${k.accepting?'<span class="pill good">Open</span>':'<span class="pill warn">Closed</span>'}</span></div>
       <div class="line"><span>Till</span><span class="val">${till}</span></div>
       <div class="line"><span>Bank</span><span class="val">${bank}</span></div>
       <div class="line"><span>Their page</span><span class="val"><a href="/restaurant?restaurant=${encodeURIComponent(k.id)}">Orders, payments and earnings →</a></span></div>

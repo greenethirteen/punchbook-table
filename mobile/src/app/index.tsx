@@ -276,7 +276,7 @@ function RestaurantCard({ restaurant: r, delivery }: { restaurant: Restaurant; d
     >
       <Image source={covers[r.id] ?? { uri: imageUrl(r.cover) }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />
       <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.72)']} locations={[0.35, 1]} style={StyleSheet.absoluteFill} />
-      <Text style={styles.featTag}>{closed ? 'NOT TAKING ORDERS' : 'MENU PRICES'}</Text>
+      <Text style={styles.featTag}>{closed ? 'CLOSED NOW' : 'MENU PRICES'}</Text>
       <View style={styles.featMeta}>
         <View style={{ flex: 1 }}>
           <Text style={styles.featName}>{r.name}</Text>

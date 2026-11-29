@@ -101,7 +101,7 @@ function render(){
   $('sub').textContent=acc.bank?`Paid to ${acc.bank.bankName} ••••${acc.bank.last4}`:'Bank account not set up yet. Ask Punchbook to add it.';
   if(acc.restaurants&&me.role==='admin'){$('picker-wrap').hidden=false;$('picker').innerHTML=acc.restaurants.map(r=>`<button type="button" data-pick="${esc(r.id)}" aria-pressed="${r.id===R.id}">${esc(r.name)}</button>`).join('')}
   const pb=$('pause');pb.hidden=!kitchen;
-  if(kitchen){pb.textContent=kitchen.accepting?'Pause new orders':'Resume orders';pb.className='btn small '+(kitchen.accepting?'ghost':'primary');pb.dataset.paused=String(kitchen.accepting)}
+  if(kitchen){pb.querySelector('.oc-label').textContent=kitchen.accepting?'Open':'Closed';pb.className='oc '+(kitchen.accepting?'on':'off');pb.setAttribute('aria-checked',String(kitchen.accepting));pb.setAttribute('aria-label',kitchen.accepting?'Open for orders. Tap to close.':'Closed. Tap to open.');pb.title=kitchen.accepting?'Tap to close: no new orders':'Tap to open for orders';pb.dataset.paused=String(kitchen.accepting)}
   const waiting=orders.filter(o=>isPaid(o)&&o.orderStatus==='new').length,late=acc.days.filter(d=>d.status==='overdue').length;
   const off=(menuItems||[]).filter(i=>!i.available).length;$('b-menu').hidden=!off;$('b-menu').textContent=off;
   $('b-orders').hidden=!waiting;$('b-orders').textContent=waiting;$('b-earn').hidden=!late;$('b-earn').textContent=late;

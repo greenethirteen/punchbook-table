@@ -2,7 +2,15 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080c17"><script>try{document.documentElement.dataset.theme=localStorage.getItem("pb-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script><title>Restaurant · Punchbook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="/hq.css?v=1a703b5e33ff"></head><body>
+<link rel="stylesheet" href="/hq.css?v=1a703b5e33ff"><style>
+.oc{display:inline-flex;align-items:center;gap:10px;border:0;background:none;cursor:pointer;font:inherit;font-weight:800;font-size:15px;padding:6px 4px}
+.oc-track{position:relative;width:54px;height:30px;border-radius:99px;background:#c8ccd2;transition:background .2s}
+.oc-knob{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s}
+.oc.on .oc-track{background:#16a34a}.oc.on .oc-knob{transform:translateX(24px)}
+.oc.on .oc-label{color:#15803d}.oc.off .oc-label{color:#b91c1c}
+.oc:disabled{opacity:.6;cursor:wait}
+</style>
+</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-orders" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></symbol>
   <symbol id="i-payments" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></symbol>
@@ -29,7 +37,7 @@
 
   <main class="hq" id="main" hidden>
     <header class="pagehead"><div><p class="kicker" id="kicker"></p><h1 id="title">Your restaurant</h1></div>
-      <div class="head-right"><p class="sub" id="sub"></p><button type="button" class="btn small" id="pause" hidden></button></div></header>
+      <div class="head-right"><p class="sub" id="sub"></p><button type="button" class="oc" id="pause" role="switch" aria-checked="true" hidden><span class="oc-track"><span class="oc-knob"></span></span><span class="oc-label"></span></button></div></header>
     <div class="filters" id="picker-wrap" hidden><div class="chips" id="picker" role="group" aria-label="Restaurant"></div></div>
     <p id="demo-note" class="demo-note" hidden><b>Demo mode</b> Made-up orders and money to show how this page looks. Nothing here is real or saved.</p>
     <p id="sandbox-note" class="demo-note" hidden><b>Sandbox</b><span>Orders from the demo menu at <a href="/amraleaf-demo" target="_blank" rel="noopener">punchbook.online/amraleaf-demo</a> land here, paid with a test card. No real money moves and nothing reaches the real kitchen.</span></p>
@@ -77,4 +85,4 @@
     </section>
   </main>
 </div>
-<script src="/theme.js?v=15ec769fae04"></script><script src="/staff-auth.js?v=f8720f0ce3f6"></script><script src="/demo-data.js?v=0ea0845f10c7"></script><script src="/restaurant.js?v=bd37731f98cc"></script></body></html>
+<script src="/theme.js?v=15ec769fae04"></script><script src="/staff-auth.js?v=f8720f0ce3f6"></script><script src="/demo-data.js?v=0ea0845f10c7"></script><script src="/restaurant.js?v=d896b77c6c27"></script></body></html>
