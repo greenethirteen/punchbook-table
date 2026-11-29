@@ -2,7 +2,7 @@
   "expo": {
     "name": "Punchbook Pickup",
     "slug": "punchbook-pickup",
-    "version": "1.0.14",
+    "version": "1.0.15",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -26,7 +26,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "order.punchbook.com",
-      "versionCode": 22,
+      "versionCode": 23,
       "googleServicesFile": "./google-services.json"
     },
     "web": {

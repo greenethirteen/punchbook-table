@@ -44,7 +44,7 @@ export const amraMenu = [
   {id:'a32',category:'Burgers',name:'Beef Burger',desc:'',price:1700,image:'/images/menu-placeholder.png'},
   {id:'a33',category:'Burgers',name:'Amra Leaf Special Burger',desc:'Beef and chicken.',price:2350,image:'/images/menu-placeholder.png'},
   {id:'a34',category:'Burgers',name:'Double Beef Burger',desc:'',price:2450,image:'/images/menu-placeholder.png'},
-  {id:'a35',category:'Burgers',name:'AL SPECIAL BEEF BURGER',desc:'',price:2950,image:'/images/menu-placeholder.png'},
+  {id:'a35',category:'Burgers',name:'AL Special Beef Burger',desc:'',price:2950,image:'/images/menu-placeholder.png'},
   {id:'a36',category:'Burgers',name:'Crispy Chicken Burger',desc:'',price:1900,image:'/images/menu-placeholder.png'},
   {id:'a37',category:'Burgers',name:'Shrimp Burger',desc:'',price:2300,image:'/images/menu-placeholder.png'},
   {id:'a38',category:'Burgers',name:'Shrimp Crispy Burger',desc:'',price:2300,image:'/images/menu-placeholder.png'},
