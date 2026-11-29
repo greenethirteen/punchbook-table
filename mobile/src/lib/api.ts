@@ -5,7 +5,14 @@ export const API_URL = (
   process.env.EXPO_PUBLIC_API_URL || (__DEV__ ? 'http://10.0.2.2:3000' : 'https://punchbook.online')
 ).replace(/\/$/, '');
 
-export type MenuItem = { id: string; category: string; name: string; desc: string; price: number; image?: string };
+export type MenuItem = { id: string; category: string; name: string; desc: string; price: number; image?: string; available?: boolean;
+  /** Kind of dish within its category (filter chips), e.g. "Cheese" in Kottu. */
+  sub?: string;
+  /** Shown in "Popular right now". */
+  popular?: boolean };
+
+/** A browsable menu group (tile) with its photo. Matches MenuItem.category. */
+export type MenuGroup = { id: string; name: string; image: string };
 
 export type Restaurant = {
   id: string;
@@ -23,6 +30,8 @@ export type Restaurant = {
   /** True for restaurants that aren't on Punchbook yet; shown greyed out. */
   comingSoon?: boolean;
   menu?: MenuItem[];
+  /** Menu tiles; missing for restaurants with a short menu (then categories are used). */
+  groups?: MenuGroup[];
 };
 
 export type PickupStatus = 'new' | 'preparing' | 'ready' | 'collected' | 'cancelled';

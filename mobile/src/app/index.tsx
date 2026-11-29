@@ -276,7 +276,14 @@ function RestaurantCard({ restaurant: r, delivery }: { restaurant: Restaurant; d
     >
       <Image source={covers[r.id] ?? { uri: imageUrl(r.cover) }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />
       <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.72)']} locations={[0.35, 1]} style={StyleSheet.absoluteFill} />
-      <Text style={styles.featTag}>{closed ? 'CLOSED NOW' : 'MENU PRICES'}</Text>
+      {closed ? (
+        <View style={styles.closedPill} accessibilityLabel="Closed">
+          <View style={styles.closedDot} />
+          <Text style={styles.closedText}>Closed</Text>
+        </View>
+      ) : (
+        <Text style={styles.featTag}>MENU PRICES</Text>
+      )}
       <View style={styles.featMeta}>
         <View style={{ flex: 1 }}>
           <Text style={styles.featName}>{r.name}</Text>
@@ -320,6 +327,9 @@ const styles = StyleSheet.create({
   secNote: { fontSize: 12, fontWeight: '800', color: colors.green },
   feat: { height: 210, borderRadius: 24, overflow: 'hidden', backgroundColor: colors.line, shadowColor: '#3c2814', shadowOpacity: 0.25, shadowRadius: 20, shadowOffset: { width: 0, height: 14 }, elevation: 6 },
   featTag: { position: 'absolute', top: 14, left: 14, backgroundColor: '#fff', color: colors.green, fontSize: 11, fontWeight: '900', letterSpacing: 0.4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 99, overflow: 'hidden' },
+  closedPill: { position: 'absolute', top: 14, left: 14, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#e5484d', borderRadius: 99, paddingLeft: 10, paddingRight: 12, paddingVertical: 6 },
+  closedDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#fff' },
+  closedText: { color: '#fff', fontSize: 12, fontWeight: '800', letterSpacing: 0.3 },
   featMeta: { position: 'absolute', left: 16, right: 16, bottom: 14, flexDirection: 'row', alignItems: 'flex-end', gap: 12 },
   featName: { fontSize: 24, fontWeight: '800', letterSpacing: -0.6, color: '#fff' },
   featCuisine: { fontSize: 13, color: 'rgba(255,255,255,0.85)', marginTop: 2 },
