@@ -398,7 +398,7 @@ function renderApps(){
 // ---------- Actions
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button,a');if(!t)return;
-  if(t.dataset.mode){const want=t.dataset.mode==='demo';if(want===demo)return;demo=want;window.pbSetMode(demo?'demo':'live');reset();loadedOnce=false;render();await load();return}
+  if(t.dataset.mode){const want=t.dataset.mode==='demo';if(want===demo)return;demo=want;window.pbSetMode(demo?'demo':'live');reset();loadedOnce=false;WL=null;render();await load();if(tab==='waitlist')loadWaitlist();return}
   if(t.dataset.frest){fRest=t.dataset.frest;renderOrders();return}
   if(t.dataset.ftype){fType=t.dataset.ftype;renderOrders();return}
   if(t.dataset.fstatus){fStatus=t.dataset.fstatus;renderApps();return}
