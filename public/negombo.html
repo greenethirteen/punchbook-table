@@ -17,7 +17,7 @@
 <meta property="og:description" content="Pick up at the best prices. Tell us which restaurant you want first.">
 <link rel="icon" href="/images/punchbook-icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@1&family=Noto+Sans+Sinhala:wght@500;600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/images/pickup/k4.jpg">
 <style>
 :root{--bg:#0d1f17;--bg2:#143026;--ink:#fff;--soft:rgba(255,255,255,.66);--faint:rgba(255,255,255,.12);--glass:rgba(255,255,255,.06);--orange:#ff6b3d;--gold:#ffd27a;--mint:#8fe3b4}
@@ -79,6 +79,7 @@ h2{font-size:clamp(38px,11vw,50px);line-height:.98;letter-spacing:-.05em;font-we
 .perks{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
 .perks span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;white-space:nowrap;padding:9px 10px;border-radius:12px;background:var(--glass);border:1px solid var(--faint);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .perks svg{width:15px;height:15px;flex:none;stroke:var(--gold)}
+.perks span span{display:inline;padding:0;border:0;border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;font:inherit}
 .cta{position:relative;overflow:hidden;margin-top:24px;border:0;border-radius:18px;background:#fff;color:var(--bg);font-weight:800;font-size:17px;padding:19px 22px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-shadow:0 18px 40px -16px rgba(255,255,255,.35);transition:transform .15s}
 .cta:active{transform:scale(.98)}
 .cta:disabled{opacity:.7}
@@ -177,6 +178,22 @@ h2{font-size:clamp(38px,11vw,50px);line-height:.98;letter-spacing:-.05em;font-we
 .hook .lead{font-size:19px;line-height:1.4;color:var(--soft);margin-top:14px;max-width:420px;font-weight:500}
 .hook .lead b{color:#fff;font-weight:700}
 .hook .grow{flex:1;min-height:170px}
+.lang{display:flex;gap:2px;padding:3px;border-radius:99px;background:var(--glass);border:1px solid var(--faint);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.lang button{border:0;background:none;color:var(--soft);font-weight:700;font-size:12.5px;padding:7px 10px;border-radius:99px;cursor:pointer;font-family:Inter,'Noto Sans Sinhala','Noto Sans Tamil',sans-serif;white-space:nowrap}
+.lang button.on{background:#fff;color:var(--bg)}
+html[lang=si] body{font-family:'Noto Sans Sinhala',Inter,system-ui,sans-serif}
+html[lang=ta] body{font-family:'Noto Sans Tamil',Inter,system-ui,sans-serif}
+html[lang=si] h1,html[lang=si] h2,html[lang=ta] h1,html[lang=ta] h2{letter-spacing:0;line-height:1.22}
+html[lang=si] .serif,html[lang=ta] .serif{font-family:inherit;font-style:normal;font-weight:800;letter-spacing:0;font-size:1em}
+html[lang=si] .hook h1{font-size:clamp(34px,9.6vw,54px)}
+html[lang=ta] .hook h1{font-size:clamp(28px,8vw,46px)}
+html[lang=si] h2{font-size:clamp(30px,8.4vw,42px)}
+html[lang=ta] h2{font-size:clamp(25px,7vw,36px)}
+html[lang=ta] .done h2{font-size:clamp(26px,8vw,38px)}
+html[lang=si] .done h2{font-size:clamp(34px,9.6vw,48px)}
+html[lang=si] .kicker,html[lang=ta] .kicker{text-transform:none;letter-spacing:0}
+html[lang=ta] .tile{font-size:16.5px}html[lang=ta] .cta{font-size:15.5px}html[lang=ta] .hook .lead{font-size:17px}
+@media (max-width:370px){.lang button{padding:6px 7px;font-size:11.5px}}
 @media (min-width:700px){.screen.hook{justify-content:center}.hook .grow{flex:0;min-height:30px}}
 </style>
 </head>
@@ -193,42 +210,43 @@ h2{font-size:clamp(38px,11vw,50px);line-height:.98;letter-spacing:-.05em;font-we
 
 <header>
   <a class="logo" href="/" aria-label="Punchbook home"><span class="wm">punchbook<b>.</b></span></a>
+  <div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="si" lang="si">සිංහල</button><button type="button" data-l="ta" lang="ta">தமிழ்</button></div>
 </header>
 <div class="dots off" id="dots"><i></i><i></i><i></i></div>
-<button class="backbtn" id="back" type="button" hidden>← Back</button>
+<button class="backbtn" id="back" type="button" hidden data-t="back">← Back</button>
 
 <form class="screens" id="form" novalidate>
   <!-- 0: hook -->
   <section class="screen on hook" data-i="0">
-    <span class="pill"><i></i>Coming soon · Negombo</span>
-    <h1>Why pay more<br>for <span class="serif">pick&nbsp;up?</span></h1>
-    <p class="lead">Punchbook is the pick up order app. <b>Menu prices, no markup.</b></p>
+    <span class="pill"><i></i><span data-t="pill">Coming soon · Negombo</span></span>
+    <h1 data-t="h1">Why pay more<br>for <span class="serif">pick&nbsp;up?</span></h1>
+    <p class="lead" data-t="lead">Punchbook is the pick up order app. <b>Menu prices, no markup.</b></p>
     <div class="grow"></div>
     <div class="perks">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Order ahead</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>Menu prices</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>No queue</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-t="p1">Order ahead</span></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg><span data-t="p2">Menu prices</span></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span data-t="p3">No queue</span></span>
     </div>
-    <button class="cta" type="button" data-next>Get early access <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    <p class="small">Takes 20 seconds</p>
+    <button class="cta" type="button" data-next><span data-t="cta">Get early access</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <p class="small" data-t="small">Takes 20 seconds</p>
   </section>
 
   <!-- 1 -->
   <!-- 2 -->
   <section class="screen" data-i="1">
-    <p class="kicker">Quick one</p>
-    <h2>How do you <span class="serif">order?</span></h2>
+    <p class="kicker" data-t="k1">Quick one</p>
+    <h2 data-t="h2a">How do you <span class="serif">order?</span></h2>
     <div class="tiles" data-q="orderBy">
-      <button class="tile" type="button" data-v="Food apps"><span class="em">📱</span><span>Food apps</span><span class="chk"></span></button>
-      <button class="tile" type="button" data-v="Phone call"><span class="em">📞</span><span>I call</span><span class="chk"></span></button>
-      <button class="tile" type="button" data-v="Walk in"><span class="em">🚶</span><span>I walk in</span><span class="chk"></span></button>
+      <button class="tile" type="button" data-v="Food apps"><span class="em">📱</span><span data-t="o1">Food apps</span><span class="chk"></span></button>
+      <button class="tile" type="button" data-v="Phone call"><span class="em">📞</span><span data-t="o2">I call</span><span class="chk"></span></button>
+      <button class="tile" type="button" data-v="Walk in"><span class="em">🚶</span><span data-t="o3">I walk in</span><span class="chk"></span></button>
     </div>
   </section>
 
   <!-- 3 -->
   <section class="screen" data-i="2">
-    <p class="kicker">Your pick</p>
-    <h2>Which restaurant do you <span class="serif">want?</span></h2>
+    <p class="kicker" data-t="k2">Your pick</p>
+    <h2 data-t="h2b">Which restaurant do you <span class="serif">want?</span></h2>
     <div class="chips" id="chips">
       <button class="chip" type="button" data-n="Sameeha"><span class="d"></span>Sameeha</button>
       <button class="chip" type="button" data-n="Lords"><span class="d"></span>Lords</button>
@@ -240,7 +258,7 @@ h2{font-size:clamp(38px,11vw,50px);line-height:.98;letter-spacing:-.05em;font-we
     </div>
     <div class="field">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="restaurant" name="restaurant" maxlength="80" autocomplete="off" placeholder="Somewhere else?" aria-label="Restaurant name" enterkeyhint="next">
+      <input id="restaurant" name="restaurant" maxlength="80" autocomplete="off" placeholder="Somewhere else?" data-tp="ph" aria-label="Restaurant name" enterkeyhint="next">
       <button type="button" id="r-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
     <p class="err" id="e1" role="alert"></p>
@@ -249,16 +267,16 @@ h2{font-size:clamp(38px,11vw,50px);line-height:.98;letter-spacing:-.05em;font-we
   <!-- 4 -->
   <section class="screen" data-i="3">
     <div class="bell gift"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M12 8S10.5 3 8 3a2.5 2.5 0 0 0 0 5M12 8s1.5-5 4-5a2.5 2.5 0 0 1 0 5"/></svg></div>
-    <h2>Get early <span class="serif">access.</span></h2>
-    <p class="perk100">🎁 The first 100 get launch goodies.</p>
+    <h2 data-t="h2c">Get early <span class="serif">access.</span></h2>
+    <p class="perk100" data-t="perk">🎁 The first 100 get launch goodies.</p>
     <div class="field">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
       <input id="contact" name="contact" maxlength="120" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Email address" enterkeyhint="send">
     </div>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="err" id="e2" role="alert"></p>
-    <button class="cta" type="submit" id="send">I’m in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    <p class="fine">Only about Punchbook. No spam. <a href="/privacy-policy">Privacy</a></p>
+    <button class="cta" type="submit" id="send"><span data-t="send">I’m in</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <p class="fine" data-t="fine">Only about Punchbook. No spam. <a href="/privacy-policy">Privacy</a></p>
   </section>
 
   <!-- 5 -->
@@ -266,14 +284,14 @@ h2{font-size:clamp(38px,11vw,50px);line-height:.98;letter-spacing:-.05em;font-we
     <div class="medal" id="medal"><div class="ring"></div><div class="in">🎉</div></div>
     <h2 id="done-h">You’re <span class="serif">in.</span></h2>
     <p class="sub" id="done-p">We’ll tell you when it’s live.</p>
-    <div class="save"><span class="n"><small>up to</small><br>LKR 400</span><p><b>Less per order*</b>Restaurant prices, not app prices.</p></div>
+    <div class="save"><span class="n"><small data-t="upto">up to</small><br>LKR 400</span><p data-t="save"><b>Less per order*</b>Restaurant prices, not app prices.</p></div>
     <div class="stores">
-      <a class="store is-soon" data-store="ios" aria-label="Download on the App Store, coming soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.21-1.56 2.71-.4 6.72 1.12 8.92.75 1.07 1.63 2.28 2.79 2.24 1.12-.05 1.54-.73 2.89-.73 1.35 0 1.73.73 2.91.7 1.2-.02 1.96-1.09 2.7-2.17.85-1.24 1.2-2.45 1.22-2.51-.03-.01-2.33-.9-2.35-3.56zM14.15 6.02c.62-.75 1.03-1.78.92-2.82-.89.04-1.97.59-2.6 1.34-.57.66-1.07 1.72-.94 2.73.99.08 2.01-.5 2.62-1.25z"/></svg><span><small>Download on the</small><b>App Store</b></span><em class="soon-tag">Coming soon</em></a>
-      <a class="store is-soon" data-store="android" aria-label="Get it on Google Play, coming soon"><svg viewBox="0 0 24 24"><path fill="#00d7fe" d="M3.6 2.3c-.3.3-.4.7-.4 1.3v16.8c0 .6.2 1 .4 1.3l9.5-9.7z"/><path fill="#ffce00" d="M16.3 15.2 13.1 12l3.2-3.2 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#ff3a44" d="M16.3 15.2 13.1 12l-9.5 9.7c.4.4.9.4 1.6.1z"/><path fill="#00f076" d="M16.3 8.8 5.2 2.2c-.7-.4-1.2-.3-1.6.1l9.5 9.7z"/></svg><span><small>GET IT ON</small><b>Google Play</b></span><em class="soon-tag">Coming soon</em></a>
+      <a class="store" data-store="ios" href="https://apps.apple.com/lk/app/punchbook/id6838618305" target="_blank" rel="noopener" aria-label="Download on the App Store"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.21-1.56 2.71-.4 6.72 1.12 8.92.75 1.07 1.63 2.28 2.79 2.24 1.12-.05 1.54-.73 2.89-.73 1.35 0 1.73.73 2.91.7 1.2-.02 1.96-1.09 2.7-2.17.85-1.24 1.2-2.45 1.22-2.51-.03-.01-2.33-.9-2.35-3.56zM14.15 6.02c.62-.75 1.03-1.78.92-2.82-.89.04-1.97.59-2.6 1.34-.57.66-1.07 1.72-.94 2.73.99.08 2.01-.5 2.62-1.25z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+      <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=order.punchbook.com" target="_blank" rel="noopener" aria-label="Get it on Google Play"><svg viewBox="0 0 24 24"><path fill="#00d7fe" d="M3.6 2.3c-.3.3-.4.7-.4 1.3v16.8c0 .6.2 1 .4 1.3l9.5-9.7z"/><path fill="#ffce00" d="M16.3 15.2 13.1 12l3.2-3.2 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#ff3a44" d="M16.3 15.2 13.1 12l-9.5 9.7c.4.4.9.4 1.6.1z"/><path fill="#00f076" d="M16.3 8.8 5.2 2.2c-.7-.4-1.2-.3-1.6.1l9.5 9.7z"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a>
     </div>
-    <p class="live">Android first, then iPhone. We’ll email you the day it’s out.</p>
-    <a class="share" id="share" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5Z"/></svg>Share with friends</a>
-    <p class="note">*vs. in-app prices on other food apps for the same order. Savings vary.</p>
+    <p class="live" data-t="live">The app is out now on Android and iPhone.</p>
+    <a class="share" id="share" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5Z"/></svg><span data-t="share">Share with friends</span></a>
+    <p class="note" data-t="note">*vs. in-app prices on other food apps for the same order. Savings vary.</p>
   </section>
 </form>
 
@@ -282,6 +300,26 @@ h2{font-size:clamp(38px,11vw,50px);line-height:.98;letter-spacing:-.05em;font-we
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const screens = $$('.screen'), plates = $$('.plate'), dots = $$('#dots i');
   const W = () => innerWidth, H = () => innerHeight;
+  const I18N = {"si": {"title": "Punchbook | Pick up order app එක · ළඟදීම මීගමුවට", "back": "← ආපසු", "pill": "ළඟදීම · මීගමුවට", "h1": "Pick up එකට<br>ඇයි <span class=\"serif\">වැඩියෙන් ගෙවන්නේ?</span>", "lead": "Punchbook කියන්නේ pick up order කරන්න හදපු app එක. <b>මෙනු එකේ තියෙන මිලමයි, අමතර මිලක් නෑ.</b>", "p1": "කලින්ම order කරන්න", "p2": "මෙනු එකේ මිල", "p3": "පෝලිම් නෑ", "cta": "කලින්ම එකතු වෙන්න", "small": "තත්පර 20ක වැඩක්", "k1": "පොඩි ප්‍රශ්නයක්", "h2a": "ඔයා සාමාන්‍යයෙන් <span class=\"serif\">order කරන්නේ කොහොමද?</span>", "o1": "Food apps වලින්", "o2": "Call කරලා", "o3": "කඩේටම ගිහින්", "k2": "ඔයාගේ තේරීම", "h2b": "ඔයාට ඕන <span class=\"serif\">කොයි restaurant එකද?</span>", "ph": "වෙන තැනක්ද?", "h2c": "<span class=\"serif\">කලින්ම</span> එකතු වෙන්න.", "perk": "🎁 මුල්ම 100 දෙනාට launch තෑගි.", "send": "මමත් එකතු වෙනවා", "fine": "Punchbook ගැන විතරයි. Spam නෑ. <a href=\"/privacy-policy\">Privacy</a>", "done": "ඔයත් <span class=\"serif\">එකතුයි.</span>", "doneN": "ඔයා <span class=\"serif\">#{n}</span>", "doneP": "App එක ආපු ගමන් අපි ඔයාට කියන්නම්.", "doneR": "{r} Punchbook එකට ආපු ගමන් අපි ඔයාට email කරන්නම්.", "first": "ඔයා මුල්ම 100 දෙනා අතරේ 🎁 ", "upto": "උපරිම", "save": "<b>Order එකකට අඩුවෙන්*</b>App එකේ මිල නෙමෙයි, restaurant එකේ මිල.", "live": "App එක දැන් Android සහ iPhone දෙකේම තියෙනවා.", "share": "යාළුවන්ට share කරන්න", "note": "*එකම order එකට වෙනත් food apps වල මිලත් එක්ක සසඳද්දී. ඉතුරු වෙන ගාණ වෙනස් වෙන්න පුළුවන්.", "shareText": "Punchbook මීගමුවට එනවා 🍛 Restaurant එකේ මිලටම කෑම pick up කරගන්න. ඔයා කැමතිම තැනට vote කරන්න: ", "eR": "උඩින් එකක් තෝරන්න, නැත්නම් නම type කරන්න.", "eE": "හරි email ලිපිනයක් දාන්න.", "eX": "මොකක්හරි වැරදුණා. ආයෙත් උත්සාහ කරන්න.", "eT": "ගොඩක් පාරක් උත්සාහ කළා. පොඩ්ඩක් ඉඳලා ආයෙත් බලන්න."}, "ta": {"title": "Punchbook | Pick up order app · விரைவில் நீர்கொழும்பில்", "back": "← பின்னால்", "pill": "விரைவில் · நீர்கொழும்பில்", "h1": "Pick up-க்கு ஏன்<br><span class=\"serif\">அதிகம் கொடுக்க வேண்டும்?</span>", "lead": "Punchbook என்பது pick up order செய்வதற்கான app. <b>மெனுவில் உள்ள அதே விலை, கூடுதல் கட்டணம் இல்லை.</b>", "p1": "முன்பே ஆர்டர் செய்யுங்கள்", "p2": "மெனு விலை", "p3": "வரிசை இல்லை", "cta": "முன்கூட்டியே இணையுங்கள்", "small": "20 வினாடிகள் போதும்", "k1": "ஒரு சின்ன கேள்வி", "h2a": "நீங்கள் வழக்கமாக <span class=\"serif\">எப்படி ஆர்டர் செய்வீர்கள்?</span>", "o1": "Food apps மூலம்", "o2": "Call செய்து", "o3": "நேரில் சென்று", "k2": "உங்கள் தேர்வு", "h2b": "உங்களுக்கு <span class=\"serif\">எந்த உணவகம் வேண்டும்?</span>", "ph": "வேறு இடமா?", "h2c": "<span class=\"serif\">முன்கூட்டியே</span> இணையுங்கள்.", "perk": "🎁 முதல் 100 பேருக்கு அறிமுகப் பரிசுகள்.", "send": "நானும் இணைகிறேன்", "fine": "Punchbook பற்றி மட்டும். Spam இல்லை. <a href=\"/privacy-policy\">Privacy</a>", "done": "நீங்கள் <span class=\"serif\">இணைந்தீர்கள்!</span>", "doneN": "நீங்கள் <span class=\"serif\">#{n}</span>", "doneP": "App தொடங்கியதும் உங்களுக்குத் தெரிவிப்போம்.", "doneR": "{r} Punchbook-இல் வந்ததும் உங்களுக்கு email அனுப்புவோம்.", "first": "நீங்கள் முதல் 100 பேரில் ஒருவர் 🎁 ", "upto": "அதிகபட்சம்", "save": "<b>ஒரு ஆர்டருக்கு குறைவு*</b>App விலை அல்ல, உணவகத்தின் விலை.", "live": "App இப்போது Android மற்றும் iPhone இரண்டிலும் கிடைக்கிறது.", "share": "நண்பர்களுடன் பகிருங்கள்", "note": "*அதே ஆர்டருக்கு மற்ற food apps-இல் உள்ள விலையுடன் ஒப்பிடும்போது. சேமிப்பு மாறுபடலாம்.", "shareText": "Punchbook நீர்கொழும்புக்கு வருகிறது 🍛 உணவகத்தின் விலையிலேயே உணவை pick up செய்யுங்கள். உங்களுக்குப் பிடித்த இடத்துக்கு vote செய்யுங்கள்: ", "eR": "மேலே ஒன்றைத் தேர்ந்தெடுங்கள், அல்லது பெயரை type செய்யுங்கள்.", "eE": "சரியான email முகவரியை உள்ளிடுங்கள்.", "eX": "ஏதோ தவறு நடந்தது. மீண்டும் முயற்சிக்கவும்.", "eT": "பல முறை முயற்சி செய்துவிட்டீர்கள். சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்."}};
+
+  // ---------- language (EN / Sinhala / Tamil) ----------
+  const EN = {}; $$('[data-t]').forEach(el => EN[el.dataset.t] = el.innerHTML); $$('[data-tp]').forEach(el => EN[el.dataset.tp] = el.placeholder);
+  Object.assign(EN, {title: document.title, done: 'You’re <span class="serif">in.</span>', doneN: 'You’re <span class="serif">#{n}</span>', doneP: 'We’ll tell you when it’s live.', doneR: 'We’ll email you when {r} is live.', first: 'You’re in the first 100 🎁 ',
+    shareText: 'Punchbook is coming to Negombo 🍛 Pick up food at restaurant prices. Vote for your favourite place: ', eR: 'Tap one above, or type a name.', eE: 'Enter a valid email.', eX: 'Something went wrong. Please try again.', eT: 'Too many tries. Please wait a bit and try again.'});
+  const LANGS = ['en', 'si', 'ta'];
+  const pick = () => { const q = new URLSearchParams(location.search).get('lang'); if (LANGS.includes(q)) return q;
+    try { const s = localStorage.getItem('pb-lang'); if (LANGS.includes(s)) return s; } catch {}
+    const n = (navigator.language || '').slice(0, 2); return n === 'si' || n === 'ta' ? n : 'en'; };
+  let lang = pick();
+  const t = k => (lang !== 'en' && I18N[lang][k]) || EN[k];
+  let doneState = null;
+  const setLang = l => { lang = l; try { localStorage.setItem('pb-lang', l); } catch {}
+    document.documentElement.lang = l; document.title = t('title');
+    $$('[data-t]').forEach(el => el.innerHTML = t(el.dataset.t)); $$('[data-tp]').forEach(el => el.placeholder = t(el.dataset.tp));
+    $$('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+    $$('.err').forEach(e => e.textContent = '');
+    if (doneState) renderDone(doneState, true); };
+  $('#lang').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.l); });
 
   // Plate layouts per screen: [x%, y%, size px] for each of the 5 plates.
   // Plate layouts per screen: [x%, y%, size px] for each of the 5 plates (size 0 = tucked away).
@@ -314,13 +352,16 @@ h2{font-size:clamp(38px,11vw,50px);line-height:.98;letter-spacing:-.05em;font-we
     $('#back').hidden = i === 0 || i === 4;
     if (i === 3) setTimeout(() => $('#contact').focus(), 450);
   };
-  function renderDone({position, restaurant} = {}) {
-    if (position) $('#done-h').innerHTML = `You’re <span class="serif">#${Number(position).toLocaleString()}</span>`;
-    if (restaurant) $('#done-p').textContent = position && position <= 100 ? `You’re in the first 100 🎁 We’ll email you when ${restaurant} is live.` : `We’ll email you when ${restaurant} is live.`;
-    $('#share').href = 'https://wa.me/?text=' + encodeURIComponent('Punchbook is coming to Negombo 🍛 Pick up food at restaurant prices. Vote for your favourite place: https://punchbook.online/negombo');
+  function renderDone(st = {}, again) {
+    doneState = st; const {position, restaurant} = st;
+    $('#done-h').innerHTML = position ? t('doneN').replace('{n}', Number(position).toLocaleString()) : t('done');
+    $('#done-p').textContent = restaurant ? (position && position <= 100 ? t('first') : '') + t('doneR').replace('{r}', restaurant) : t('doneP');
+    $('#share').href = 'https://wa.me/?text=' + encodeURIComponent(t('shareText') + 'https://punchbook.online/negombo' + (lang === 'en' ? '' : '?lang=' + lang));
+    if (again) return;
     const cols = ['#ffd27a', '#ff6b3d', '#8fe3b4', '#fff'];
     $('#medal').insertAdjacentHTML('beforeend', Array.from({length: 22}, (_, i) => { const a = i / 22 * 6.283, r = 80 + Math.random() * 60; return `<i class="conf" style="background:${cols[i % 4]};--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px;--r:${Math.random() * 600 - 300}deg"></i>`; }).join(''));
   }
+  setLang(lang);
   if (/\/thanks\/?$/.test(location.pathname)) {
     let saved = {}; try { saved = JSON.parse(sessionStorage.getItem('pb-wl') || '{}'); } catch {}
     renderDone(saved); show(4);
@@ -348,7 +389,7 @@ h2{font-size:clamp(38px,11vw,50px);line-height:.98;letter-spacing:-.05em;font-we
   });
   const typed = () => {
     const v = $('#restaurant').value.trim();
-    if (!v) { $('#e1').textContent = 'Tap one above, or type a name.'; return $('#restaurant').focus(); }
+    if (!v) { $('#e1').textContent = t('eR'); return $('#restaurant').focus(); }
     restaurant = v; $$('.chip').forEach(x => x.classList.remove('on')); $('#e1').textContent = ''; show(3);
   };
   $('#r-next').addEventListener('click', typed);
@@ -360,19 +401,19 @@ h2{font-size:clamp(38px,11vw,50px);line-height:.98;letter-spacing:-.05em;font-we
     if (at === 2) return typed();
     if (at !== 3) return;
     const contact = $('#contact').value.trim(), err = $('#e2');
-    if (!okEmail(contact)) { err.textContent = 'Enter a valid email.'; return $('#contact').focus(); }
+    if (!okEmail(contact)) { err.textContent = t('eE'); return $('#contact').focus(); }
     err.textContent = ''; const btn = $('#send'); btn.disabled = true;
     try {
       const p = new URLSearchParams(location.search);
       const source = ['utm_source', 'utm_campaign', 'utm_term'].map(k => p.get(k)).filter(Boolean).join(' / ') || (p.has('gclid') ? 'google ads' : document.referrer ? new URL(document.referrer).host : 'direct');
-      const r = await fetch('/api/waitlist', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({restaurant, contact, ...answers, website: $('.hp').value, area: 'Negombo', source})});
+      const r = await fetch('/api/waitlist', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({restaurant, contact, ...answers, website: $('.hp').value, area: 'Negombo', source, lang})});
       const d = await r.json();
-      if (!r.ok) throw new Error(d.error || 'Something went wrong. Please try again.');
+      if (!r.ok) throw new Error(lang === 'en' && d.error ? d.error : r.status === 429 ? t('eT') : r.status === 400 && /email|mobile/i.test(d.error || '') ? t('eE') : t('eX'));
       // Go to /negombo/thanks: a real page Google Ads can count as the sign-up.
       try { sessionStorage.setItem('pb-wl', JSON.stringify({position: d.position, restaurant})); } catch {}
       location.assign('/negombo/thanks' + location.search);
       window.gtag && gtag('event', 'sign_up', {method: 'negombo_waitlist'});
-    } catch (x) { err.textContent = x.message; }
+    } catch (x) { err.textContent = x.message && !/fetch|network|JSON/i.test(x.message) ? x.message : t('eX'); }
     finally { btn.disabled = false; }
   });
 })();
