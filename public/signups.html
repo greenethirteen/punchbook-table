@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Punchbook sign-ups</title>
+<link rel="icon" href="/images/punchbook-icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#f6f1e7;color:#171713;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.wm{font-weight:900;font-size:24px;letter-spacing:-.06em}.wm b{color:#ff6b3d}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid #171713;background:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.btn.dark{background:#171713;color:#fff}
+/* PIN */
+.lock{max-width:340px;margin:16vh auto 0;text-align:center}
+.lock h1{font-size:26px;letter-spacing:-.03em}
+.lock p{color:#6b6458;margin-top:6px;font-size:14.5px}
+.pin{margin-top:22px;width:100%;height:64px;border-radius:16px;border:1.5px solid #d9ccb3;background:#fff;text-align:center;font-size:30px;font-weight:800;letter-spacing:.4em;outline:none}
+.pin:focus{border-color:#171713}
+.lock .btn{width:100%;margin-top:12px;min-height:54px;font-size:16px}
+.err{color:#b42318;font-weight:700;font-size:14px;min-height:20px;margin-top:12px}
+/* data */
+h2{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6b6458;margin:26px 0 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:#fff;border:1px solid #e4dccb;border-radius:16px;padding:14px}
+.stat b{display:block;font-size:30px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.stat span{font-size:12.5px;font-weight:600;color:#6b6458}
+.bars{background:#fff;border:1px solid #e4dccb;border-radius:16px;padding:6px 14px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-top:1px solid #f0e8d8;font-size:14.5px;font-weight:700}
+.bar:first-child{border-top:0}
+.bar i{grid-column:1/-1;height:8px;border-radius:4px;background:#f0e8d8;overflow:hidden}
+.bar i em{display:block;height:100%;background:#ff6b3d;border-radius:4px}
+.two{display:grid;grid-template-columns:1fr;gap:0 14px}
+@media(min-width:620px){.two{grid-template-columns:1fr 1fr}}
+.tools{display:flex;gap:8px;align-items:center}
+.search{flex:1;min-width:0;height:44px;border-radius:12px;border:1.5px solid #d9ccb3;background:#fff;padding:0 14px;outline:none}
+.search:focus{border-color:#171713}
+.list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.card{background:#fff;border:1px solid #e4dccb;border-radius:16px;padding:12px 14px}
+.card .r1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card .c{font-weight:800;font-size:15px;word-break:break-all}
+.card .d{font-size:12px;color:#6b6458;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px;background:#f6f1e7}
+.tags span.r{background:#171713;color:#fff}
+.empty{padding:24px;text-align:center;color:#6b6458;font-weight:600;background:#fff;border-radius:16px;border:1px dashed #d9ccb3}
+.muted{color:#6b6458;font-size:13px;font-weight:600}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><div class="wm">punchbook<b>.</b></div><button class="btn" id="out" hidden>Lock</button></div>
+
+  <form class="lock" id="lock">
+    <h1>Sign-ups</h1>
+    <p>Enter the PIN to see who signed up on /negombo.</p>
+    <input class="pin" id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="PIN" autofocus>
+    <button class="btn dark" type="submit">Open</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <div id="data" hidden>
+    <div class="stats">
+      <div class="stat"><b id="s-total">0</b><span>sign-ups</span></div>
+      <div class="stat"><b id="s-today">0</b><span>today</span></div>
+      <div class="stat"><b id="s-week">0</b><span>last 7 days</span></div>
+    </div>
+    <h2>Most wanted restaurants</h2>
+    <div class="bars" id="b-rest"></div>
+    <div class="two">
+      <div><h2>How they order now</h2><div class="bars" id="b-order"></div></div>
+      <div><h2>Language</h2><div class="bars" id="b-lang"></div></div>
+    </div>
+    <h2>Where they came from</h2>
+    <div class="bars" id="b-src"></div>
+    <h2 style="display:flex;justify-content:space-between;align-items:baseline">Everyone <span class="muted" id="shown"></span></h2>
+    <div class="tools"><input class="search" id="q" type="search" placeholder="Search email or restaurant" aria-label="Search"><button class="btn" id="csv" type="button">CSV</button></div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const LANG = {en: 'English', si: 'Sinhala', ta: 'Tamil'};
+  let D = null;
+  const fmt = iso => new Date(iso).toLocaleString('en-GB', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+
+  async function open(pin) {
+    $('#err').textContent = '';
+    try {
+      const r = await fetch('/api/waitlist/view', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({pin})});
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'Could not load. Try again.');
+      D = d; try { sessionStorage.setItem('pb-su', pin); } catch {}
+      $('#lock').hidden = true; $('#data').hidden = false; $('#out').hidden = false; render();
+    } catch (e) { $('#err').textContent = e.message; $('#pin').select(); try { sessionStorage.removeItem('pb-su'); } catch {} }
+  }
+  $('#lock').addEventListener('submit', e => { e.preventDefault(); const v = $('#pin').value.trim(); if (v) open(v); });
+  $('#out').addEventListener('click', () => { try { sessionStorage.removeItem('pb-su'); } catch {} location.reload(); });
+  try { const s = sessionStorage.getItem('pb-su'); if (s) open(s); } catch {}
+
+  function bars(el, counts) {
+    const rows = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const max = Math.max(1, ...rows.map(r => r[1]));
+    $(el).innerHTML = rows.length ? rows.map(([k, n]) => `<div class="bar"><span>${esc(k)}</span><span>${n}</span><i><em style="width:${Math.round(n / max * 100)}%"></em></i></div>`).join('') : '<div class="bar"><span class="muted">Nothing yet</span></div>';
+  }
+  const count = (arr, f) => arr.reduce((m, e) => { const k = f(e); if (k) m[k] = (m[k] || 0) + 1; return m; }, {});
+
+  function render() {
+    const E = D.entries, now = Date.now(), day = new Date(); day.setHours(0, 0, 0, 0);
+    $('#s-total').textContent = E.length;
+    $('#s-today').textContent = E.filter(e => new Date(e.createdAt) >= day).length;
+    $('#s-week').textContent = E.filter(e => now - new Date(e.createdAt) < 7 * 864e5).length;
+    bars('#b-rest', Object.fromEntries(D.top.map(t => [t.name, t.votes])));
+    bars('#b-order', count(E, e => e.orderBy || 'Not answered'));
+    bars('#b-lang', count(E, e => LANG[e.lang || 'en'] || e.lang));
+    bars('#b-src', count(E, e => e.source || 'direct'));
+    list();
+  }
+  function list() {
+    const q = $('#q').value.trim().toLowerCase();
+    const E = D.entries.filter(e => !q || (e.contact + ' ' + e.restaurant).toLowerCase().includes(q));
+    $('#shown').textContent = q ? `${E.length} of ${D.entries.length}` : '';
+    $('#list').innerHTML = E.length ? E.map(e => `<div class="card"><div class="r1"><span class="c">${esc(e.contact)}</span><span class="d">${esc(fmt(e.createdAt))}</span></div>
+      <div class="tags"><span class="r">${esc(e.restaurant)}</span>${e.orderBy ? `<span>${esc(e.orderBy)}</span>` : ''}<span>${esc(LANG[e.lang || 'en'] || e.lang)}</span>${e.source ? `<span>${esc(e.source)}</span>` : ''}</div></div>`).join('')
+      : `<div class="empty">${q ? 'No matches.' : 'No sign-ups yet.'}</div>`;
+  }
+  $('#q').addEventListener('input', list);
+  $('#csv').addEventListener('click', () => {
+    const cell = v => `"${String(v ?? '').replace(/"/g, '""').replace(/^([=+\-@])/, "'$1")}"`;
+    const rows = [['Joined', 'Contact', 'Restaurant', 'Orders by', 'Language', 'Source', 'Area'], ...D.entries.map(e => [e.createdAt, e.contact, e.restaurant, e.orderBy, LANG[e.lang || 'en'] || e.lang, e.source, e.area])];
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(cell).join(',')).join('\n')], {type: 'text/csv'}));
+    a.download = 'punchbook-signups.csv'; a.click();
+  });
+})();
+</script>
+</body></html>

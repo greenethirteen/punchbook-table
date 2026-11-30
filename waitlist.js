@@ -1,7 +1,7 @@
 // Pre-launch waitlist from the /negombo landing page: a phone or email plus the restaurant
 // the person wants on Punchbook. Saved to DATA_DIR/waitlist.json.
 // Public: POST /api/waitlist, GET /api/waitlist/top (counts only, never contacts).
-// Admin: GET /api/waitlist, GET /api/waitlist.csv.
+// Admin: GET /api/waitlist, GET /api/waitlist.csv. PIN: POST /api/waitlist/view (for /signups).
 import fs from 'fs/promises';
 import path from 'path';
 import crypto from 'crypto';
@@ -75,6 +75,23 @@ export async function createWaitlist({ dataDir, staff }) {
       }
       try { await save(); } catch { return res.status(500).json({ error: 'Could not save. Please try again.' }); }
       res.json({ ok: true, position: existing ? list.indexOf(existing) + 1 : list.length, top: top() });
+    });
+
+    // PIN-protected view for /signups. PIN comes from WAITLIST_PIN (never in the code).
+    // Wrong PINs are limited to 5 per IP per 15 minutes.
+    const pinFails = new Map();
+    app.post('/api/waitlist/view', (req, res) => {
+      res.set('Cache-Control', 'no-store');
+      const want = String(process.env.WAITLIST_PIN || '');
+      if (!want) return res.status(503).json({ error: 'Sign-ups page is not set up yet.' });
+      const now = Date.now(), f = pinFails.get(req.ip) || { n: 0, at: now };
+      if (now - f.at > 15 * 60e3) { f.n = 0; f.at = now; }
+      if (f.n >= 5) return res.status(429).json({ error: 'Too many wrong PINs. Try again in 15 minutes.' });
+      const got = String(req.body?.pin ?? '');
+      const a = crypto.createHash('sha256').update(got).digest(), b = crypto.createHash('sha256').update(want).digest();
+      if (!crypto.timingSafeEqual(a, b)) { f.n++; pinFails.set(req.ip, f); return res.status(401).json({ error: 'Wrong PIN.' }); }
+      pinFails.delete(req.ip);
+      res.json({ total: list.length, top: top(50), entries: [...list].reverse() });
     });
 
     app.get('/api/waitlist/top', (_req, res) => res.set('Cache-Control', 'no-store').json({ total: list.length, top: top() }));
