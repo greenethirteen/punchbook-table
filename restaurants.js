@@ -353,6 +353,28 @@ export const restaurants = [
   {id:'ammehula',name:'Ammehula',area:'Negombo',cuisine:'Sri Lankan · Rice · Kottu',lat:7.212,lng:79.840,prepMinutes:15,accent:'#5a3d12',cover:'/images/menu/m2.jpg',tags:['rice','kottu','curries'],menu:[]},
   {id:'greekgrill',name:'Greek Grill',area:'Negombo',cuisine:'Greek · Gyros · Souvlaki',lat:7.222,lng:79.837,prepMinutes:15,accent:'#1f4a7a',cover:'/images/menu/m4.jpg',tags:['burgers'],menu:[]},
   {id:'boho',name:'BOHO',area:'Negombo',cuisine:'Café · Food',lat:7.220,lng:79.838,prepMinutes:15,accent:'#6b4a2e',cover:'/images/menu/m6.jpg',tags:['coffee','desserts'],menu:[]},
+  // Colombo restaurants shown as "Coming soon" (no menu yet). Same rules as above: covers are
+  // Punchbook's own photos, locations are approximate, and any that haven't agreed should be removed.
+  {id:'ministryofcrab',name:'Ministry of Crab',area:'Colombo 01 · Dutch Hospital',cuisine:'Seafood · Crab',lat:6.9339,lng:79.8433,prepMinutes:25,accent:'#8a1f1f',cover:unsplash('photo-1758972572427-fc3d4193bbd2'),tags:['seafood'],menu:[]},
+  {id:'pagoda',name:'Pagoda Tea Room',area:'Colombo 01 · Fort',cuisine:'Sri Lankan · Short eats · Tea',lat:6.9353,lng:79.8436,prepMinutes:10,accent:'#5a3d12',cover:'/images/pickup/k3.jpg',tags:['rice','curries','coffee'],menu:[]},
+  {id:'kaemasutra',name:'Kaema Sutra',area:'Colombo 02 · Shangri-La',cuisine:'Modern Sri Lankan',lat:6.9290,lng:79.8450,prepMinutes:20,accent:'#3b2a4d',cover:unsplash('photo-1764304733301-3a9f335f0c67'),tags:['rice','curries','seafood'],menu:[]},
+  {id:'nihonbashi',name:'Nihonbashi',area:'Colombo 03 · Galle Face',cuisine:'Japanese · Sushi · Noodles',lat:6.9183,lng:79.8479,prepMinutes:20,accent:'#1f2f4a',cover:unsplash('photo-1585032226651-759b368d7246'),tags:['noodles','seafood','soups'],menu:[]},
+  {id:'chutneys',name:'Chutneys',area:'Colombo 03 · Cinnamon Grand',cuisine:'South Indian · Dosa · Thali',lat:6.9172,lng:79.8487,prepMinutes:15,accent:'#9a3b12',cover:unsplash('photo-1631515243349-e0cb75fb8d3a'),tags:['rice','biryani','curries'],menu:[]},
+  {id:'nugagama',name:'Nuga Gama',area:'Colombo 03 · Cinnamon Grand',cuisine:'Sri Lankan village food',lat:6.9168,lng:79.8492,prepMinutes:20,accent:'#2f5d3a',cover:'/images/menu/m2.jpg',tags:['rice','curries'],menu:[]},
+  {id:'palmyrah',name:'Palmyrah',area:'Colombo 03 · Kollupitiya',cuisine:'Jaffna Tamil · Crab curry',lat:6.9108,lng:79.8506,prepMinutes:20,accent:'#6b2a12',cover:unsplash('photo-1764304733301-3a9f335f0c67'),tags:['rice','curries','seafood'],menu:[]},
+  {id:'mangotree',name:'Mango Tree',area:'Colombo 03',cuisine:'North Indian · Biryani · Tandoori',lat:6.9115,lng:79.8565,prepMinutes:20,accent:'#b0641a',cover:unsplash('photo-1631515243349-e0cb75fb8d3a'),tags:['biryani','rice','curries'],menu:[]},
+  {id:'isso',name:'Isso',area:'Colombo 03 · Kollupitiya',cuisine:'Prawns · Seafood',lat:6.9070,lng:79.8528,prepMinutes:15,accent:'#c2411c',cover:unsplash('photo-1758972572427-fc3d4193bbd2'),tags:['seafood','rice'],menu:[]},
+  {id:'gallerycafe',name:'The Gallery Café',area:'Colombo 03 · Paradise Road',cuisine:'Café · International · Desserts',lat:6.9045,lng:79.8547,prepMinutes:20,accent:'#24324a',cover:'/images/menu/m7.jpg',tags:['desserts','coffee'],menu:[]},
+  {id:'pilawoos',name:'Hotel de Pilawoos',area:'Colombo 03 · Galle Road',cuisine:'Kottu · Biryani · Late night',lat:6.9017,lng:79.8525,prepMinutes:10,accent:'#7a2e1a',cover:'/images/pickup/k4.jpg',tags:['kottu','biryani'],menu:[]},
+  {id:'paanpaan',name:'Paan Paan',area:'Colombo 03',cuisine:'Bakery · Sandwiches',lat:6.9090,lng:79.8540,prepMinutes:10,accent:'#8a5a14',cover:'/images/pickup/s3.jpg',tags:['desserts','coffee'],menu:[]},
+  {id:'javalounge',name:'Java Lounge',area:'Colombo 03 · Kollupitiya',cuisine:'Coffee · Cakes',lat:6.9060,lng:79.8532,prepMinutes:10,accent:'#3e2a1e',cover:'/images/menu/m6.jpg',tags:['coffee','desserts'],menu:[]},
+  {id:'barefoot',name:'Barefoot Café',area:'Colombo 03 · Galle Road',cuisine:'Café · Salads · Desserts',lat:6.8985,lng:79.8545,prepMinutes:15,accent:'#1f6a5a',cover:'/images/menu/m4.jpg',tags:['coffee','desserts'],menu:[]},
+  {id:'greencabin',name:'Green Cabin',area:'Colombo 04 · Bambalapitiya',cuisine:'Sri Lankan · Lamprais · Rice',lat:6.8932,lng:79.8553,prepMinutes:15,accent:'#2f5d3a',cover:'/images/menu/m2.jpg',tags:['rice','curries'],menu:[]},
+  {id:'cafekumbuk',name:'Café Kumbuk',area:'Colombo 05',cuisine:'Café · Healthy bowls · Coffee',lat:6.8890,lng:79.8660,prepMinutes:15,accent:'#4a6b2e',cover:'/images/pickup/s4.jpg',tags:['coffee','desserts'],menu:[]},
+  {id:'shanmugas',name:'Shanmugas',area:'Colombo 06 · Wellawatte',cuisine:'South Indian · Vegetarian',lat:6.8755,lng:79.8590,prepMinutes:10,accent:'#b0641a',cover:'/images/pickup/k2.jpg',tags:['rice','curries'],menu:[]},
+  {id:'rajabojun',name:'Raja Bojun',area:'Colombo 06 · Wellawatte',cuisine:'Sri Lankan · Rice & curry',lat:6.8770,lng:79.8570,prepMinutes:15,accent:'#6b2a12',cover:unsplash('photo-1603133872878-684f208fb84b'),tags:['rice','curries'],menu:[]},
+  {id:'upalis',name:"Upali's",area:'Colombo 07',cuisine:'Sri Lankan · Hoppers · Kottu',lat:6.9120,lng:79.8620,prepMinutes:15,accent:'#9a3b12',cover:'/images/pickup/k1.jpg',tags:['kottu','rice','curries'],menu:[]},
+  {id:'dbu',name:'Dutch Burgher Union',area:'Colombo 07 · Reid Avenue',cuisine:'Burgher · Lamprais',lat:6.8995,lng:79.8640,prepMinutes:20,accent:'#24324a',cover:'/images/pickup/k6.jpg',tags:['rice','curries'],menu:[]},
   // A sandbox copy of Amra Leaf for showing restaurants how Punchbook works (menu at /amraleaf-demo, login
   // "amra-demo"). Payments are test payments on a Punchbook test card page: no real money, nothing sent
   // to Amra's SambaPOS, and it is left out of HQ's payouts and the public pickup list.
